@@ -40,6 +40,8 @@ function applyI18n() {
   });
 }
 
+const EXTERNAL_LINK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+
 function renderProjects() {
   const grid = document.getElementById('projectsGrid');
   if (!grid) return;
@@ -47,17 +49,37 @@ function renderProjects() {
   const statusDone = getNested(STATE.dict, 'projects.status_done') || 'Concluído';
   const statusDev = getNested(STATE.dict, 'projects.status_dev') || 'Em desenvolvimento';
   const linkLabel = getNested(STATE.dict, 'projects.link_github') || 'Ver no GitHub';
+  const demoLabel = getNested(STATE.dict, 'projects.link_demo') || 'Ver demo';
 
   grid.innerHTML = STATE.projects
-    .map((project) => {
+    .map((project, projectIndex) => {
       const isDone = project.status === 'concluido';
       const title = project.title[STATE.lang] || project.title.pt;
       const desc = project.description[STATE.lang] || project.description.pt;
       const statusLabel = isDone ? statusDone : statusDev;
 
-      const linkMarkup = project.link
+      const githubMarkup = project.link
         ? `<a class="project-link" href="${project.link}" target="_blank" rel="noopener noreferrer">${GITHUB_ICON}<span>${linkLabel}</span></a>`
         : `<span class="project-link disabled">${GITHUB_ICON}<span>${linkLabel}</span></span>`;
+
+      const demoMarkup = project.demo
+        ? `<a class="project-link" href="${project.demo}" target="_blank" rel="noopener noreferrer">${EXTERNAL_LINK_ICON}<span>${demoLabel}</span></a>`
+        : '';
+
+      const images = Array.isArray(project.images) ? project.images : [];
+      const galleryMarkup = images.length
+        ? `<div class="project-gallery">
+            ${images
+              .map(
+                (img, imgIndex) => `
+                  <button type="button" class="project-gallery-thumb" data-project-index="${projectIndex}" data-image-index="${imgIndex}" aria-label="${(img.caption[STATE.lang] || img.caption.pt || '').replace(/"/g, '&quot;')}">
+                    <img src="${img.src}" alt="" loading="lazy">
+                  </button>
+                `
+              )
+              .join('')}
+          </div>`
+        : '';
 
       return `
         <article class="project-card">
@@ -69,11 +91,81 @@ function renderProjects() {
           <div class="project-stack">
             ${project.stack.map((tag) => `<span class="stack-tag">${tag}</span>`).join('')}
           </div>
-          ${linkMarkup}
+          ${galleryMarkup}
+          <div class="project-links">
+            ${githubMarkup}
+            ${demoMarkup}
+          </div>
         </article>
       `;
     })
     .join('');
+}
+
+const LIGHTBOX = {
+  images: [],
+  index: 0,
+};
+
+function renderLightboxFrame() {
+  const img = LIGHTBOX.images[LIGHTBOX.index];
+  if (!img) return;
+  const image = document.getElementById('lightboxImage');
+  const caption = document.getElementById('lightboxCaption');
+  image.src = img.src;
+  image.alt = img.caption[STATE.lang] || img.caption.pt || '';
+  caption.textContent = img.caption[STATE.lang] || img.caption.pt || '';
+
+  const multi = LIGHTBOX.images.length > 1;
+  document.getElementById('lightboxPrev').hidden = !multi;
+  document.getElementById('lightboxNext').hidden = !multi;
+}
+
+function openLightbox(projectIndex, imageIndex) {
+  const project = STATE.projects[projectIndex];
+  if (!project || !Array.isArray(project.images) || !project.images.length) return;
+  LIGHTBOX.images = project.images;
+  LIGHTBOX.index = imageIndex;
+  renderLightboxFrame();
+  const el = document.getElementById('lightbox');
+  el.hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  const el = document.getElementById('lightbox');
+  el.hidden = true;
+  document.body.style.overflow = '';
+}
+
+function stepLightbox(delta) {
+  if (!LIGHTBOX.images.length) return;
+  LIGHTBOX.index = (LIGHTBOX.index + delta + LIGHTBOX.images.length) % LIGHTBOX.images.length;
+  renderLightboxFrame();
+}
+
+function initLightbox() {
+  const grid = document.getElementById('projectsGrid');
+  if (grid) {
+    grid.addEventListener('click', (e) => {
+      const thumb = e.target.closest('.project-gallery-thumb');
+      if (!thumb) return;
+      openLightbox(Number(thumb.dataset.projectIndex), Number(thumb.dataset.imageIndex));
+    });
+  }
+
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxBackdrop').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev').addEventListener('click', () => stepLightbox(-1));
+  document.getElementById('lightboxNext').addEventListener('click', () => stepLightbox(1));
+
+  document.addEventListener('keydown', (e) => {
+    const lightbox = document.getElementById('lightbox');
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') stepLightbox(-1);
+    if (e.key === 'ArrowRight') stepLightbox(1);
+  });
 }
 
 function initHeaderScroll() {
@@ -93,6 +185,7 @@ function initLangToggle() {
     STATE.dict = await loadDictionary(STATE.lang);
     applyI18n();
     renderProjects();
+    if (!document.getElementById('lightbox').hidden) renderLightboxFrame();
   });
 }
 
@@ -132,6 +225,7 @@ function initProjectCardsReveal() {
 async function bootstrap() {
   initHeaderScroll();
   initLangToggle();
+  initLightbox();
 
   if (animationsEnabled) {
     gsap.registerPlugin(ScrollTrigger);

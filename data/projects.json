@@ -9,7 +9,22 @@
       },
       "stack": ["Python", "XGBoost", "FastAPI", "Docker", "GitHub Actions"],
       "status": "concluido",
-      "link": "https://github.com/HitaloUzan/churn-pipeline"
+      "link": "https://github.com/HitaloUzan/churn-pipeline",
+      "demo": null,
+      "images": [
+        {
+          "src": "assets/screenshots/churn-pipeline/shap_summary.png",
+          "caption": { "pt": "SHAP summary — impacto das features na previsão de churn", "en": "SHAP summary — feature impact on churn predictions" }
+        },
+        {
+          "src": "assets/screenshots/churn-pipeline/shap_feature_importance.png",
+          "caption": { "pt": "Importância das features (SHAP)", "en": "Feature importance ranking (SHAP)" }
+        },
+        {
+          "src": "assets/screenshots/churn-pipeline/swagger.png",
+          "caption": { "pt": "Documentação interativa da API (Swagger UI)", "en": "Interactive API docs (Swagger UI)" }
+        }
+      ]
     },
     {
       "id": "llm-tickets",
@@ -20,7 +35,14 @@
       },
       "stack": ["Python", "Claude API", "FastAPI", "scikit-learn", "Docker"],
       "status": "concluido",
-      "link": "https://github.com/HitaloUzan/ticket-triage"
+      "link": "https://github.com/HitaloUzan/ticket-triage",
+      "demo": null,
+      "images": [
+        {
+          "src": "assets/screenshots/llm-tickets/swagger.png",
+          "caption": { "pt": "Documentação interativa da API — classificação, sugestão de resposta e fila de revisão", "en": "Interactive API docs — classification, response suggestion, and review queue" }
+        }
+      ]
     },
     {
       "id": "forecasting",
@@ -31,7 +53,18 @@
       },
       "stack": ["Python", "DuckDB", "SARIMAX", "LightGBM", "FastAPI"],
       "status": "concluido",
-      "link": "https://github.com/HitaloUzan/retail-forecast"
+      "link": "https://github.com/HitaloUzan/retail-forecast",
+      "demo": null,
+      "images": [
+        {
+          "src": "assets/screenshots/forecasting/forecast_comparison.png",
+          "caption": { "pt": "SARIMAX vs LightGBM — real vs previsto no holdout de 28 dias", "en": "SARIMAX vs LightGBM — actual vs predicted on the 28-day holdout" }
+        },
+        {
+          "src": "assets/screenshots/forecasting/swagger.png",
+          "caption": { "pt": "Documentação interativa da API (Swagger UI)", "en": "Interactive API docs (Swagger UI)" }
+        }
+      ]
     },
     {
       "id": "mlops",
@@ -42,7 +75,18 @@
       },
       "stack": ["MLflow", "Evidently AI", "XGBoost", "Optuna", "SHAP"],
       "status": "concluido",
-      "link": "https://github.com/HitaloUzan/churn-mlops"
+      "link": "https://github.com/HitaloUzan/churn-mlops",
+      "demo": null,
+      "images": [
+        {
+          "src": "assets/screenshots/mlops/drift_report.png",
+          "caption": { "pt": "Relatório de drift real (Evidently AI)", "en": "Real drift report (Evidently AI)" }
+        },
+        {
+          "src": "assets/screenshots/mlops/swagger.png",
+          "caption": { "pt": "Documentação interativa da API (Swagger UI)", "en": "Interactive API docs (Swagger UI)" }
+        }
+      ]
     },
     {
       "id": "financial-dashboard",
@@ -53,7 +97,22 @@
       },
       "stack": ["Python", "FastAPI", "DuckDB", "ECharts", "Docker"],
       "status": "concluido",
-      "link": "https://github.com/HitaloUzan/finance-dashboard"
+      "link": "https://github.com/HitaloUzan/finance-dashboard",
+      "demo": null,
+      "images": [
+        {
+          "src": "assets/screenshots/financial-dashboard/dre.png",
+          "caption": { "pt": "Página DRE — KPIs, gráfico cascata e tendência mensal", "en": "DRE page — KPIs, waterfall chart, and monthly trend" }
+        },
+        {
+          "src": "assets/screenshots/financial-dashboard/produtos.png",
+          "caption": { "pt": "Página Produtos — top 10, treemap e curva de Pareto", "en": "Produtos page — top 10, treemap, and Pareto curve" }
+        },
+        {
+          "src": "assets/screenshots/financial-dashboard/churn.png",
+          "caption": { "pt": "Página Churn — taxa por classe de contrato e por tenure", "en": "Churn page — rate by contract class and by tenure" }
+        }
+      ]
     }
   ]
 }
