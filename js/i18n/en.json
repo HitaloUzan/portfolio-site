@@ -47,6 +47,16 @@
       "infra": "Infra & Deploy",
       "ai": "AI & ML",
       "viz": "Visualization"
+    },
+    "certifications": {
+      "title": "Certifications",
+      "period": "Alura, 2024–2025",
+      "items": {
+        "ml_data": { "tag": "Data", "text": "Machine Learning, Data Science & MLOps — advanced SQL, MLOps (model deployment), Apache Airflow, regression and classification with scikit-learn, time series, recommendation systems (106h)" },
+        "looker": { "tag": "Viz", "text": "Google Looker Studio — reports, data visualization, functions, filters, and parameters (29h)" },
+        "ai_viz": { "tag": "AI", "text": "AI applied to Data Science — using AI to build data visualizations" }
+      },
+      "verify": "View certificate"
     }
   },
   "contact": {

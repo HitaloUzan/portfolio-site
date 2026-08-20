@@ -489,6 +489,67 @@ h1, h2, h3 {
   border-bottom: 1px solid var(--border);
 }
 
+/* ---------------- CERTIFICATIONS ---------------- */
+.certifications {
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.certifications-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.certifications-head h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.certifications-period {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+
+.certifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+}
+
+.certifications-list li {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  font-size: 14.5px;
+  color: var(--text-dim);
+}
+
+.cert-tag {
+  flex-shrink: 0;
+  width: 60px;
+  font-size: 11.5px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.certifications-verify {
+  display: inline-block;
+  margin-top: 20px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.certifications-verify:hover {
+  text-decoration: underline;
+}
+
 /* ---------------- CONTACT ---------------- */
 .contact-grid {
   display: grid;
