@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "title": "Hitalo Uzan — Data Scientist & Applied AI Engineer"
+  },
+  "nav": {
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact"
+  },
+  "hero": {
+    "name": "Hitalo Uzan",
+    "role": "Data Scientist & Applied AI Engineer",
+    "tagline": "I build data pipelines and AI products that solve real business problems — from ingestion to deployment.",
+    "cta_projects": "View projects",
+    "cta_contact": "Contact"
+  },
+  "about": {
+    "label": "01 — About",
+    "title": "About",
+    "intro": "I build data and AI systems that move out of the notebook and into real production. I work at the intersection of data, engineering, and applied AI — turning manual processes and scattered data into automated, reliable, scalable systems.",
+    "expertise": {
+      "ml": { "tag": "ML", "text": "Machine Learning models applied to business — churn, goals, and delivery forecasting." },
+      "pipelines": { "tag": "Data", "text": "Production data pipelines — SAP HANA → BigQuery via Cloud Run Jobs, a shared internal library, and quality enforced by CI (lint, ≥80% test coverage, SonarCloud)." },
+      "systems": { "tag": "Systems", "text": "End-to-end internal systems — FastAPI + BigQuery." },
+      "llm": { "tag": "LLM", "text": "LLM integration in real business processes — Claude API for structured extraction and semantic similarity matching." },
+      "automation": { "tag": "Automation", "text": "AI automation at scale — an internal plugin marketplace." },
+      "viz": { "tag": "Viz", "text": "Data visualization standardization — ECharts dashboards." }
+    },
+    "rbbr": "At RBBR (Tangle Teezer Brazil), I helped modernize the company's data stack end to end: ML models for churn, goals, and delivery forecasting; ingestion pipelines; an internal gift-management system built from scratch (20+ releases covering orders, inventory, and access control); an AI automation marketplace (8+ plugins published for the Data and Commercial teams); and the migration of analytics dashboards — always moving from \"just a notebook\" to systems actually running in production.",
+    "focus": "I'm currently focused on expanding the use of generative AI in real business processes, combining automation, reliable data, and human review in the decision loop. I'm especially interested in problems that demand systems that actually reach production, engineering rigor (tests, CI, shared code), and measurable business impact.",
+    "credentials": "Computer Science degree from FAM; currently pursuing a postgraduate degree in AI Scientist at POSTECH/FIAP."
+  },
+  "projects": {
+    "label": "02 — Projects",
+    "title": "Projects",
+    "status_dev": "In development",
+    "status_done": "Completed",
+    "link_github": "View on GitHub",
+    "link_demo": "View demo"
+  },
+  "skills": {
+    "label": "03 — Skills",
+    "title": "Skills",
+    "categories": {
+      "languages": "Languages & Data",
+      "infra": "Infra & Deploy",
+      "ai": "AI & ML",
+      "viz": "Visualization"
+    }
+  },
+  "contact": {
+    "label": "04 — Contact",
+    "title": "Let's talk",
+    "tagline": "Open to new opportunities and conversations about data, AI, and products.",
+    "cta": "Send an email",
+    "email_label": "Email",
+    "linkedin_label": "LinkedIn",
+    "github_label": "GitHub"
+  },
+  "footer": {
+    "copyright": "© 2026 Hitalo Uzan. All rights reserved.",
+    "built_with": "Built with HTML, CSS, JS, and GSAP."
+  }
+}

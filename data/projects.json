@@ -1,0 +1,59 @@
+{
+  "projects": [
+    {
+      "id": "churn-pipeline",
+      "title": { "pt": "Pipeline de Previsão de Churn", "en": "Churn Prediction Pipeline" },
+      "description": {
+        "pt": "Pipeline completo de ingestão, modelagem e deploy — EDA, XGBoost com ROC-AUC 0.842, API e CI/CD.",
+        "en": "End-to-end ingestion, modeling, and deployment pipeline — EDA, XGBoost with 0.842 ROC-AUC, API and CI/CD."
+      },
+      "stack": ["Python", "XGBoost", "FastAPI", "Docker", "GitHub Actions"],
+      "status": "concluido",
+      "link": "https://github.com/HitaloUzan/churn-pipeline"
+    },
+    {
+      "id": "llm-tickets",
+      "title": { "pt": "Triagem de Tickets com Claude API", "en": "Ticket Triage with Claude API" },
+      "description": {
+        "pt": "Classificador híbrido (modelo clássico + Claude API) com fila de revisão humana para casos de baixa confiança.",
+        "en": "Hybrid classifier (classic model + Claude API) with a human review queue for low-confidence cases."
+      },
+      "stack": ["Python", "Claude API", "FastAPI", "scikit-learn", "Docker"],
+      "status": "concluido",
+      "link": "https://github.com/HitaloUzan/ticket-triage"
+    },
+    {
+      "id": "forecasting",
+      "title": { "pt": "Forecasting de Vendas e Estoque", "en": "Sales & Inventory Forecasting" },
+      "description": {
+        "pt": "Previsão de demanda por loja e categoria comparando SARIMAX e LightGBM — 19,7% de melhoria em RMSE.",
+        "en": "Store/category demand forecasting comparing SARIMAX and LightGBM — 19.7% RMSE improvement."
+      },
+      "stack": ["Python", "DuckDB", "SARIMAX", "LightGBM", "FastAPI"],
+      "status": "concluido",
+      "link": "https://github.com/HitaloUzan/retail-forecast"
+    },
+    {
+      "id": "mlops",
+      "title": { "pt": "MLOps — Monitoramento e Retraining", "en": "MLOps — Monitoring & Retraining" },
+      "description": {
+        "pt": "Registro de modelos com MLflow, detecção de drift com Evidently AI e retraining automatizado via CI.",
+        "en": "Model registry with MLflow, drift detection with Evidently AI, and automated retraining via CI."
+      },
+      "stack": ["MLflow", "Evidently AI", "XGBoost", "Optuna", "SHAP"],
+      "status": "concluido",
+      "link": "https://github.com/HitaloUzan/churn-mlops"
+    },
+    {
+      "id": "financial-dashboard",
+      "title": { "pt": "Dashboard Financeiro Interativo", "en": "Interactive Financial Dashboard" },
+      "description": {
+        "pt": "DRE, metas, bestsellers e churn por classe em um painel único, com ETL automático e frontend em ECharts.",
+        "en": "P&L, goals, bestsellers, and churn by class in a single dashboard, with automatic ETL and an ECharts frontend."
+      },
+      "stack": ["Python", "FastAPI", "DuckDB", "ECharts", "Docker"],
+      "status": "concluido",
+      "link": "https://github.com/HitaloUzan/finance-dashboard"
+    }
+  ]
+}

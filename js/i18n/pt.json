@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "title": "Hitalo Uzan — Data Scientist & Applied AI Engineer"
+  },
+  "nav": {
+    "about": "Sobre",
+    "projects": "Projetos",
+    "skills": "Skills",
+    "contact": "Contato"
+  },
+  "hero": {
+    "name": "Hitalo Uzan",
+    "role": "Data Scientist & Applied AI Engineer",
+    "tagline": "Construo pipelines de dados e produtos de IA que resolvem problemas de negócio reais — da ingestão ao deploy.",
+    "cta_projects": "Ver projetos",
+    "cta_contact": "Contato"
+  },
+  "about": {
+    "label": "01 — Sobre",
+    "title": "Sobre",
+    "intro": "Eu construo sistemas de dados e IA que saem do notebook e vão para produção de verdade. Atuo na interseção entre dados, engenharia e IA aplicada — transformando processos manuais e dados dispersos em sistemas automatizados, confiáveis e prontos para escalar.",
+    "expertise": {
+      "ml": { "tag": "ML", "text": "Modelos de Machine Learning aplicados a negócio — churn, metas e previsão de entregas." },
+      "pipelines": { "tag": "Data", "text": "Pipelines de dados em produção — SAP HANA → BigQuery via Cloud Run Jobs, biblioteca compartilhada e qualidade garantida por CI (lint, cobertura de testes ≥80%, SonarCloud)." },
+      "systems": { "tag": "Systems", "text": "Sistemas internos ponta a ponta — FastAPI + BigQuery." },
+      "llm": { "tag": "LLM", "text": "Integração de LLMs em processos de negócio — Claude API para extração estruturada e correspondência por similaridade semântica." },
+      "automation": { "tag": "Automation", "text": "Automação com IA em escala — marketplace interno de plugins." },
+      "viz": { "tag": "Viz", "text": "Padronização de visualização de dados — dashboards em ECharts." }
+    },
+    "rbbr": "Na RBBR (Tangle Teezer Brasil), contribuí para modernizar a stack de dados da empresa ponta a ponta: modelos de ML para churn, metas e previsão de entregas; pipelines de ingestão; um sistema interno de gestão de brindes construído do zero (mais de 20 entregas cobrindo pedidos, estoque e controle de acesso); um marketplace de automações com IA (mais de 8 plugins publicados para os times de Dados e Comercial); e a migração dos dashboards analíticos — sempre saindo do \"só notebook\" para sistemas rodando de verdade em produção.",
+    "focus": "Atualmente, estou focado em expandir o uso de IA generativa em processos reais de negócio, unindo automação, dados confiáveis e revisão humana no loop de decisão. Tenho interesse especial em problemas que exigem sistemas que realmente chegam à produção, rigor de engenharia (testes, CI, código compartilhado) e impacto de negócio mensurável.",
+    "credentials": "Formado em Ciência da Computação pela FAM; atualmente cursando pós-graduação em AI Scientist pela POSTECH/FIAP."
+  },
+  "projects": {
+    "label": "02 — Projetos",
+    "title": "Projetos",
+    "status_dev": "Em desenvolvimento",
+    "status_done": "Concluído",
+    "link_github": "Ver no GitHub",
+    "link_demo": "Ver demo"
+  },
+  "skills": {
+    "label": "03 — Skills",
+    "title": "Skills",
+    "categories": {
+      "languages": "Linguagens & Dados",
+      "infra": "Infra & Deploy",
+      "ai": "IA & ML",
+      "viz": "Visualização"
+    }
+  },
+  "contact": {
+    "label": "04 — Contato",
+    "title": "Vamos conversar",
+    "tagline": "Aberto a novas oportunidades e conversas sobre dados, IA e produtos.",
+    "cta": "Enviar e-mail",
+    "email_label": "E-mail",
+    "linkedin_label": "LinkedIn",
+    "github_label": "GitHub"
+  },
+  "footer": {
+    "copyright": "© 2026 Hitalo Uzan. Todos os direitos reservados.",
+    "built_with": "Construído com HTML, CSS, JS e GSAP."
+  }
+}
