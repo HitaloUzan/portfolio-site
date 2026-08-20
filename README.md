@@ -1,5 +1,7 @@
 # portfolio-site
 
+**Live: https://hitalouzan.github.io/portfolio-site/**
+
 Site pessoal single-page de Hitalo Uzan (Data Scientist / Applied AI Engineer) —
 HTML/CSS/JS puro, sem framework e sem backend. Animações com GSAP (`ScrollTrigger`),
 toggle de idioma PT/EN sem reload, e uma grade de projetos que reflete os 5 repositórios
@@ -73,5 +75,6 @@ conteúdo.
 
 ## Deploy
 
-Ainda não publicado. Qualquer host de arquivo estático serve: GitHub Pages, Vercel ou
-Netlify — sem build step, é só apontar para a raiz do repositório.
+Publicado no GitHub Pages (`Settings > Pages`, deploy a partir da branch `main`, raiz
+`/`), servindo os arquivos estáticos diretamente sem build step. `.nojekyll` na raiz
+evita que o Pages processe o site como Jekyll.
