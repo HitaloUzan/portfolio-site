@@ -4,8 +4,7 @@
 
 Site pessoal single-page de Hitalo Uzan (Data Scientist / Applied AI Engineer) —
 HTML/CSS/JS puro, sem framework e sem backend. Animações com GSAP (`ScrollTrigger`),
-toggle de idioma PT/EN sem reload, e uma grade de projetos que reflete os 5 repositórios
-do portfólio técnico.
+toggle de idioma PT/EN sem reload, e uma grade de 12 projetos, cada um com uma página de estudo de caso.
 
 ## Stack
 
@@ -34,28 +33,40 @@ npx serve .
 
 Depois abra `http://localhost:8080/`.
 
-## Como atualizar o status/link de um projeto
+## Estrutura
 
-Edite `data/projects.json`. Cada projeto tem:
+- `index.html`: home (hero, sobre, grade de projetos com filtros, skills, contato).
+- `projeto.html?id=<id>`: estudo de caso de cada projeto (problema, solução, como funciona,
+  resultados, decisões técnicas, imagens, limitações), com link próprio e navegação entre projetos.
+- `js/common.js` (idioma, cabeçalho, lightbox), `js/main.js` (home), `js/project.js` (estudo de caso).
+
+## Como adicionar ou editar um projeto
+
+Os dados ficam em dois lugares:
+
+1. **`data/projects.json`**: o que não depende de idioma.
 
 ```json
 {
   "id": "churn-pipeline",
-  "title": { "pt": "...", "en": "..." },
-  "description": { "pt": "...", "en": "..." },
-  "stack": ["Python", "XGBoost", "..."],
-  "status": "concluido",
-  "link": "https://github.com/HitaloUzan/churn-pipeline"
+  "category": "ml",
+  "status": "done",
+  "links": { "github": "https://github.com/...", "live": null, "private": false },
+  "stack": ["Python", "XGBoost"],
+  "images": [{ "src": "assets/screenshots/churn-pipeline/shap_summary.png" }]
 }
 ```
 
-- `status`: `"concluido"` mostra a badge de destaque (cor de acento) e o link fica
-  clicável. Qualquer outro valor (ex: `"em-desenvolvimento"`) mostra a badge neutra e
-  desabilita o link.
-- `link`: `null` desabilita o link mesmo que o status seja `"concluido"`.
+- `category`: `product`, `ai`, `ml` ou `data` (são os filtros da home).
+- `status`: `live` mostra a badge verde "No ar"; `done` mostra "Concluído".
+- `links.private: true` mostra "Repositório privado" no lugar do link do GitHub.
 
-Não é necessário editar `index.html` nem `main.js` — os cards são renderizados
-dinamicamente a partir desse arquivo.
+2. **`data/content/pt.json` e `data/content/en.json`**: o texto do estudo de caso, com a
+   mesma chave `id`: `title`, `kind`, `tagline`, `role`, `highlights` (3 números com rótulo),
+   `problem`, `solution`, `flow` (etapas), `results`, `decisions`, `limitations` e `captions`
+   (uma legenda por imagem, na mesma ordem). `**negrito**` funciona dentro dos textos.
+
+A ordem em `projects.json` é a ordem dos cards e da navegação anterior/próximo.
 
 ## Como editar textos (i18n)
 

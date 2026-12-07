@@ -1,0 +1,786 @@
+{
+  "master-click-condo": {
+    "title": "Master Click Condo",
+    "kind": "Own product · in production",
+    "tagline": "Condominium management SaaS: the doorman photographs a package label, the system identifies the resident and notifies them on WhatsApp within seconds.",
+    "role": "Own product: requirements with the client, architecture, development, deployment and operations.",
+    "highlights": [
+      {
+        "v": "40/40",
+        "l": "labels read by OCR in the benchmark (Tesseract: 26/40)"
+      },
+      {
+        "v": "94–95%",
+        "l": "accuracy on the first resident suggestion"
+      },
+      {
+        "v": "7.8k",
+        "l": "package photos migrated with zero failures"
+      }
+    ],
+    "problem": [
+      "At the front desk, every package was logged by hand and residents were called on the intercom. With hundreds of residents that means queues at the desk, typos, packages forgotten for days and no reliable record of who picked up what."
+    ],
+    "solution": [
+      "A web application with three roles (front desk, building manager and admin). The doorman takes a photo of the label; a self-hosted OCR service reads it, the system finds the right resident by combining block, apartment, name and history, and sends a message through the **official WhatsApp API** with the package photo. Pickups record who collected it and when.",
+      "Through the WhatsApp chatbot, residents check pending packages and register or cancel visitors. The building manager follows everything in dashboards with filters, full history and reports."
+    ],
+    "flow": [
+      "Label photo from the phone camera",
+      "OCR with PaddleOCR on a VPS (vision AI only as fallback)",
+      "Resident matching: fuzzy search (pg_trgm) + history",
+      "Notification via WhatsApp Cloud API with the photo",
+      "Pickup logged and manager dashboards"
+    ],
+    "results": [
+      "**In production** at a real condominium with about 275 registered residents.",
+      "**Self-hosted OCR:** PaddleOCR read 40/40 labels in the benchmark versus 26/40 for Tesseract, removing an estimated ~R$ 80/month in vision-AI cost.",
+      "**94–95% accuracy** on the first resident suggestion, combining block, apartment, name and delivery history.",
+      "**Storage optimized:** 7.8k photos migrated to Cloudflare R2 with zero failures; database storage dropped from 1.99 GB to 27 MB.",
+      "**WhatsApp chatbot** for package lookup and visitor registration (including recurring visits), with Meta's signature verified on every webhook."
+    ],
+    "decisions": [
+      {
+        "t": "Official WhatsApp instead of an unofficial API",
+        "d": "The unofficial integration kept getting the number disconnected. I migrated to Meta's Cloud API, which became the single channel; the SMS fallback was removed."
+      },
+      {
+        "t": "OCR first, AI as fallback",
+        "d": "Self-hosted PaddleOCR handles the vast majority of labels at zero cost. Vision AI (Claude) only runs if OCR is down or the doorman asks for it, with a 20 s timeout."
+      },
+      {
+        "t": "Security and privacy (LGPD) from day one",
+        "d": "Postgres Row Level Security with isolation tests between condominiums, nonce-based CSP, an audit trail with masked personal data, access-log retention and anonymization of former residents after one year."
+      },
+      {
+        "t": "Real operations",
+        "d": "Daily backups with an automatic monthly restore test, and a health check every 10 minutes with phone alerts."
+      }
+    ],
+    "limitations": [
+      "Private repository, since it is a product with a client. Happy to walk through the code in a technical conversation.",
+      "Next steps: common-area booking and integration with the lobby's facial-recognition reader to flag pending packages."
+    ],
+    "captions": []
+  },
+  "prumo": {
+    "title": "Prumo",
+    "kind": "Own product · in production",
+    "tagline": "Post-bariatric-surgery tracking PWA: diet, water, supplements, workouts and progress in one installable app that works offline.",
+    "role": "Own product: concept, design, development and deployment. Used daily.",
+    "highlights": [
+      {
+        "v": "98",
+        "l": "Lighthouse mobile performance (accessibility 100)"
+      },
+      {
+        "v": "90+",
+        "l": "automated tests, including database-level data isolation"
+      },
+      {
+        "v": "Offline",
+        "l": "installable PWA with push scheduled inside the database"
+      }
+    ],
+    "problem": [
+      "After bariatric surgery, patients follow a strict routine for months: several small meals, a water target, supplements, workouts and frequent weigh-ins. That usually ends up scattered across the dietitian's PDF, paper notes and generic apps that don't talk to each other."
+    ],
+    "solution": [
+      "A mobile-first PWA that brings the whole day into a single **Today** screen: diet meals, water with reminders, supplements, the day's workout with a rest timer and pending check-ins.",
+      "Plus: photo food diary, weight, body measurements, bioimpedance, progress photos, symptoms, lab tests, a calendar, a shopping list generated from the diet, gamification and a progress PDF to bring to appointments."
+    ],
+    "flow": [
+      "Onboarding (surgery, goals, routine)",
+      "Plan: versioned diet, workouts and supplements",
+      "Today screen + push notifications",
+      "Logs: photo diary, weight, measurements",
+      "Progress charts and PDF"
+    ],
+    "results": [
+      "**Live at prumofit.com.br**, in daily use with a 6-meal diet, 3 supplements and a 5-day workout plan.",
+      "**Lighthouse mobile 98/100/100** (performance, accessibility and best practices).",
+      "**90+ automated tests**: unit tests (Vitest) and Row Level Security tests guaranteeing one user can never read another's data.",
+      "**Push with no extra server:** reminders scheduled inside Postgres itself (pg_cron + Vault).",
+      "**Privacy (LGPD):** users export their data or delete their account themselves."
+    ],
+    "decisions": [
+      {
+        "t": "Health data protected in the database",
+        "d": "Every table has Row Level Security and tests that try to read another user's data. The rule lives in the database, not only in the front end."
+      },
+      {
+        "t": "Versioned diet",
+        "d": "Changing the plan creates a new version through a database function, so past days stay faithful to the plan that applied at the time."
+      },
+      {
+        "t": "PWA instead of a native app",
+        "d": "Installable, works offline, no app store and a single codebase for Android, iOS and desktop."
+      }
+    ],
+    "limitations": [
+      "Private repository.",
+      "Next steps: own transactional email before opening sign-ups to the public, automated E2E tests and error monitoring."
+    ],
+    "captions": []
+  },
+  "my-commander-mtg": {
+    "title": "My Commander MTG",
+    "kind": "Personal project · in production",
+    "tagline": "PWA for Magic: The Gathering Commander players: cards in Portuguese, a deck builder with full validation, a game tracker and an AI rules assistant.",
+    "role": "Personal project: product, design and development.",
+    "highlights": [
+      {
+        "v": "349",
+        "l": "official rules passages indexed for RAG"
+      },
+      {
+        "v": "R$ 0",
+        "l": "AI cost (provider fallback and a daily cap)"
+      },
+      {
+        "v": "2–6",
+        "l": "players in game mode, phone lying on the table"
+      }
+    ],
+    "problem": [
+      "A Commander game needs several tools at once: card search (almost always English-only), deck building and validation, a life counter and a rulebook of more than 200 pages."
+    ],
+    "solution": [
+      "A single PWA designed for a phone lying on the table. Card search with the official Portuguese text (or an AI translation stored in a cache), decks with full format validation, Moxfield and Arena import, statistics, combos and swap suggestions.",
+      "**Game mode** tracks 2 to 6 players with commander damage, poison and counters. The **rules assistant** answers questions from the official Comprehensive Rules and cites the rule number."
+    ],
+    "flow": [
+      "Comprehensive Rules split into passages",
+      "Embeddings in Postgres (pgvector)",
+      "Question + PT glossary → semantic search",
+      "LLM (Gemini, with Groq as fallback)",
+      "Answer citing the rule number"
+    ],
+    "results": [
+      "**Live at mtg.hitalouzan.tech**, with email and Google sign-in.",
+      "**RAG over the official rules:** 349 passages and an 88-term Portuguese glossary; every answer cites the supporting rule.",
+      "**Zero-cost AI:** Gemini with automatic fallback to Groq and a global cap of 1,500 calls per day.",
+      "**Security audit:** CSP and HSTS, least privilege in the database and tested isolation between users.",
+      "**Offline:** decks live on the device (IndexedDB) and sync across devices when online."
+    ],
+    "decisions": [
+      {
+        "t": "LLM provider fallback",
+        "d": "No dependency on a single free tier: if Gemini fails or runs out of quota the call goes to Groq, and a global daily cap prevents surprise costs."
+      },
+      {
+        "t": "Shared translation cache",
+        "d": "When a card has no official Portuguese printing, the AI translates it once and the result is saved for every user."
+      },
+      {
+        "t": "Local first, cloud second",
+        "d": "Data lives on the device (Dexie) and syncs with Supabase, so the app opens at the table even without internet."
+      }
+    ],
+    "limitations": [
+      "Private repository.",
+      "Unofficial fan content permitted under the Wizards of the Coast Fan Content Policy; card data from Scryfall."
+    ],
+    "captions": [
+      "Card search showing the official Portuguese printing",
+      "Card page: PT or EN text, color identity and legality",
+      "Four-player game mode with the phone lying on the table"
+    ]
+  },
+  "voc-rag-olist": {
+    "title": "Voice of Customer with RAG",
+    "kind": "FIAP postgraduate · Phase 4 · live demo",
+    "tagline": "Assistant that answers managers' questions about 42k Olist customer reviews, citing the review behind every claim and declining when there is no evidence.",
+    "role": "Group Tech Challenge for the AI Science postgraduate program (FIAP). Responsible for the technical build and deployment.",
+    "highlights": [
+      {
+        "v": "13/13",
+        "l": "in-scope questions answered with citations"
+      },
+      {
+        "v": "9/9",
+        "l": "out-of-scope questions declined"
+      },
+      {
+        "v": "0.92",
+        "l": "retrieval precision@5"
+      }
+    ],
+    "problem": [
+      "Olist has around 100k reviewed orders. The 1–5 score shows **how** satisfied a customer was, but the **why** lives in free text: delays, wrong product, packaging, support. Reading 42k comments by hand doesn't scale, and a generic chatbot would make answers up."
+    ],
+    "solution": [
+      "The comments become a searchable knowledge base. A manager asks in plain language, e.g. \"what do customers report about delivery problems?\", and gets a summary by theme where **every claim cites its source review**, which can be opened and checked on screen.",
+      "Quantitative questions (rankings, percentages) skip the LLM and go to exact pandas counts over the whole dataset. A panel exposes each pipeline step: filters, candidates, similarity and the exact text sent to the model."
+    ],
+    "flow": [
+      "Question parsed: route, filters and semantic query",
+      "Local embedding (multilingual MiniLM)",
+      "ChromaDB with metadata filters inside the search",
+      "Relevance threshold + MMR: 10 diverse reviews",
+      "LLM answers citing [R#] or declines"
+    ],
+    "results": [
+      "**13/13** in-scope questions had enough evidence and were answered with citations.",
+      "**9/9** out-of-scope questions declined: 8 stopped before the LLM (zero cost) and 1 by the model itself.",
+      "**Precision@5 of 0.92** with the hybrid query, versus 0.74 using the raw question alone.",
+      "**~2 s** average generation time with Gemini Flash-Lite.",
+      "Business insight: 25.6% of text reviews are complaints, and 40.2% of those come from late or undelivered orders."
+    ],
+    "decisions": [
+      {
+        "t": "Three-layer refusal",
+        "d": "Out of scope (no purchase-related terms), weak evidence (fewer than 3 reviews under the distance threshold) and refusal by the model itself. Every refusal explains why."
+      },
+      {
+        "t": "Counting is not an LLM task",
+        "d": "A model reading 10 reviews can't count 42k. Rankings and percentages go to pandas and come out exact."
+      },
+      {
+        "t": "Filter inside the search",
+        "d": "Score, category and period go into ChromaDB's where clause, so nearest neighbours already belong to the requested slice and small categories don't run out of evidence."
+      },
+      {
+        "t": "Zero-cost embeddings",
+        "d": "Multilingual MiniLM on CPU embeds all 42k reviews in ~2 minutes, with no paid API."
+      }
+    ],
+    "limitations": [
+      "Precision@5 uses a lexical proxy, not human labels.",
+      "The Streamlit Community Cloud demo hibernates; the first visit may take about a minute."
+    ],
+    "captions": [
+      "Answer with [R#] citations: every claim points to its source review",
+      "Home dashboard with the figures that frame the questions",
+      "Answer trace: filters, candidates, similarity and the prompt sent to the model"
+    ]
+  },
+  "ticket-triage": {
+    "title": "Ticket Triage: ML + Claude API",
+    "kind": "Technical portfolio · Applied AI",
+    "tagline": "Hybrid support-ticket triage: a classical classifier routes at near-zero cost, Claude summarizes, reads sentiment and drafts replies, and uncertain cases go to human review.",
+    "role": "Solo project: modeling, LLM integration, API, tests and CI.",
+    "highlights": [
+      {
+        "v": "80%",
+        "l": "conformal coverage with 3.4 candidate queues out of 10"
+      },
+      {
+        "v": "76.8%",
+        "l": "accuracy on the 16% of tickets routed automatically"
+      },
+      {
+        "v": "US$ 2",
+        "l": "per 1,000 tickets processed by Claude"
+      }
+    ],
+    "problem": [
+      "A support team gets hundreds of tickets a day, and each must reach the right queue with the right priority. Sending every ticket through an LLM is slow and expensive when a simple model already gets many right, but trusting a simple model blindly causes misroutes."
+    ],
+    "solution": [
+      "Split the work. A **TF-IDF + Logistic Regression** model sets queue and priority. **Claude (Haiku)** does what the classical model can't: summary, sentiment, a draft reply, and a rationale that flags when the routing looks wrong.",
+      "The human-review threshold is **calibrated without touching the test set**: the lowest threshold whose accuracy has a 95% lower bound of 75% (Clopper-Pearson). Tickets sent to review arrive with a **conformal shortlist of queues** that contains the right one ~80% of the time."
+    ],
+    "flow": [
+      "Ticket: subject + body",
+      "Classifier: queue + priority + confidence",
+      "Threshold calibrated off the test set (0.39)",
+      "Above → Claude (summary, sentiment, reply)",
+      "Below → human review with candidate queues"
+    ],
+    "results": [
+      "**Calibrated threshold (0.39):** 16.1% of tickets auto-routed at 76.8% accuracy on test; the rest would only hit 34.2%.",
+      "**Conformal prediction (α = 0.20):** the promise holds on test, with **80.0% coverage** and **3.4 queues on average** instead of 10.",
+      "Classifier above the majority-class baseline: **+12.4 pp** on queue (10 classes) and **+9.8 pp** on priority.",
+      "**Cost measured on the real API:** ≈ US$ 0.002 per ticket (≈ US$ 2 per thousand). /classify **latency**: p50 of 3.35 ms.",
+      "Real case: a locked-password ticket was classified as \"customer service, low priority\" (confidence 0.22). It went to review, and Claude's rationale flagged the same mistake on its own."
+    ],
+    "decisions": [
+      {
+        "t": "Test set only for reporting",
+        "d": "The old threshold (0.40) was read off the same test set used to measure its accuracy. It is now calibrated on out-of-fold training probabilities."
+      },
+      {
+        "t": "Conformal instead of a fixed top-3",
+        "d": "The shortlist size adapts to each ticket's uncertainty and comes with a coverage guarantee, not a number picked by eye."
+      },
+      {
+        "t": "Confidence comes from the classical model",
+        "d": "Asking an LLM to \"give a confidence score\" doesn't yield a calibrated number. Logistic regression's predict_proba does."
+      },
+      {
+        "t": "Structured output",
+        "d": "Claude's responses are validated with Pydantic (messages.parse), so the API never returns loose text."
+      }
+    ],
+    "limitations": [
+      "~41% queue accuracy ceiling: separating 10 classes from text alone is genuinely hard, which is why the design is hybrid.",
+      "Conformal coverage is marginal (on average), not guaranteed per queue; per-queue (Mondrian) conformal is the next step.",
+      "In-memory review queue; production would use Postgres. No API auth (demo)."
+    ],
+    "captions": [
+      "Conformal prediction: the promised coverage holds on test, and the cost is how many queues the human sees",
+      "Accuracy × coverage by confidence threshold, with the calibrated threshold at 0.39",
+      "Per-queue test accuracy: where the classical classifier struggles",
+      "Documented API (Swagger): classification, reply suggestion and review queue"
+    ]
+  },
+  "churn-pipeline": {
+    "title": "Churn Prediction Pipeline",
+    "kind": "Technical portfolio · Machine Learning",
+    "tagline": "End-to-end pipeline estimating each telecom customer's probability of cancelling, with SHAP explanations and a production-ready API.",
+    "role": "Solo project: EDA, modeling, API, Docker and CI.",
+    "highlights": [
+      {
+        "v": "0.842",
+        "l": "ROC-AUC on the test set"
+      },
+      {
+        "v": "−13%",
+        "l": "Brier score with calibrated probabilities"
+      },
+      {
+        "v": "+7%",
+        "l": "campaign value with 16% fewer contacts"
+      }
+    ],
+    "problem": [
+      "Telecoms lose revenue with every cancellation, and retention campaigns (discounts, calls) only pay off when aimed at customers who will actually leave. Missing an at-risk customer costs more than contacting a happy one, so the model is optimized for **recall**, not accuracy."
+    ],
+    "solution": [
+      "Cleaning and feature engineering, a logistic regression baseline and an **Optuna-tuned XGBoost** (30 trials, 5-fold stratified CV). Preprocessing and model are serialized as **a single scikit-learn Pipeline**, so the API never reimplements feature engineering.",
+      "The XGBoost score is **calibrated (isotonic, out-of-fold)** into a real probability. With it, the API recommends contacting a customer only when the **retention offer has positive expected value**, and every response carries the business assumptions used."
+    ],
+    "flow": [
+      "Raw CSV (Telco Customer Churn, 7k customers)",
+      "Logistic baseline + Optuna-tuned XGBoost",
+      "Isotonic calibration off the test set",
+      "Expected value of the offer per customer",
+      "FastAPI /predict in Docker, with CI"
+    ],
+    "results": [
+      "**XGBoost:** recall 0.762, F1 0.624, ROC-AUC 0.842 and PR-AUC 0.656 on test (1,409 customers, 26.5% churn).",
+      "**Calibration:** the mean score was 0.388 for an actual rate of 0.265 (a side effect of scale_pos_weight). Calibrated, it is 0.271, and the Brier score drops from 0.159 to 0.138.",
+      "**Value-based decision:** contacting customers with positive expected value reaches 452 instead of 540 and yields 7% more than the 0.5 threshold, with explicit business assumptions.",
+      "**Business gain:** contacting the riskiest 20% of customers reaches 51% of churners; at 40%, it reaches 79%.",
+      "**SHAP confirms the EDA:** month-to-month contract (0.571) and tenure (0.344) dominate.",
+      "**API:** p50 of 13.5 ms; CI runs ruff → pytest → Docker build on every push."
+    ],
+    "decisions": [
+      {
+        "t": "Recall over accuracy",
+        "d": "A false negative (a customer who leaves without being contacted) costs more than a false positive."
+      },
+      {
+        "t": "Calibrate before adding money",
+        "d": "Ranking doesn't care about calibration; expected value does. A separate calibrator keeps the original model intact (the MLOps project reuses it)."
+      },
+      {
+        "t": "A single artifact",
+        "d": "ColumnTransformer + model in one serialized Pipeline: training and production use exactly the same transformation."
+      },
+      {
+        "t": "Validation at the edge",
+        "d": "Pydantic rejects invalid categories and negative tenure before anything reaches the model."
+      }
+    ],
+    "limitations": [
+      "The policy targets risk × value, not who responds to the offer: that needs treatment/control data and an uplift model, which this dataset doesn't have.",
+      "Business assumptions (save rate, cost, horizon) are placeholders for a retention team to replace with real numbers.",
+      "Metrics from a single train/test split; Cloud Run deploy prepared but not published."
+    ],
+    "captions": [
+      "Score calibration and campaign value by contact policy",
+      "Gain curve: contacting the riskiest 20% reaches 51% of churners",
+      "Recall vs precision by threshold, and the test-set confusion matrix",
+      "SHAP summary: each feature's impact on the churn prediction",
+      "Feature importance ranking (SHAP)",
+      "Interactive API documentation (Swagger)"
+    ]
+  },
+  "churn-mlops": {
+    "title": "MLOps: Monitoring, Registry and Retraining",
+    "kind": "Technical portfolio · Machine Learning",
+    "tagline": "What happens after deployment: MLflow versioning, importance-weighted drift detection and retraining that only promotes the new model if it is actually better.",
+    "role": "Solo project, built on top of the churn model.",
+    "highlights": [
+      {
+        "v": "3/19",
+        "l": "drifted columns: the naive trigger missed it, the weighted one caught it"
+      },
+      {
+        "v": "95% CI",
+        "l": "a paired bootstrap decides promotion, not a point estimate"
+      },
+      {
+        "v": "11 ms",
+        "l": "p50 latency serving the champion model"
+      }
+    ],
+    "problem": [
+      "A churn model that did well at launch silently degrades as customer behaviour shifts: a promotion, a price change, a new competitor. Without monitoring, nobody notices until the damage is done. And blind automatic retraining can put a worse model into production."
+    ],
+    "solution": [
+      "**MLflow** registers every version with champion and challenger aliases. An **Evidently** drift monitor compares new data with the reference set and, when the drift matters, a pipeline retrains a candidate.",
+      "The candidate only becomes champion if the **95% interval (paired bootstrap) of its recall gain is above zero** on a fixed holdout. A scheduled GitHub Actions workflow runs the whole cycle and publishes the registry as an artifact."
+    ],
+    "flow": [
+      "Model v1 registered in MLflow as champion",
+      "New data arrives",
+      "Importance-weighted drift check (Evidently)",
+      "Candidate retrained",
+      "Governance: promote only if better"
+    ],
+    "results": [
+      "**The key finding:** drift injected into 3 of 19 columns (contract, tenure and monthly charges, the model's 3 most important features) came to 15.8%, below any reasonable \"% of columns\" threshold. **The naive trigger missed it.**",
+      "The final trigger fires if the overall share crosses the threshold **or** any critical feature drifts, and it caught the drift (reason: critical_feature).",
+      "**Noise-proof governance:** candidate v2 had 0.016 higher recall (about 6 customers), but the 95% CI of the gain was **[−0.006, +0.038]**. It crosses zero, so it **was not promoted**. Before, the same point comparison gave opposite verdicts on different machines.",
+      "**Scheduled retraining fixed:** the workflow failed every week trying to commit gitignored files; it now publishes the registry and drift report as an artifact.",
+      "**API:** p50 of 10.77 ms serving the registry's champion model."
+    ],
+    "decisions": [
+      {
+        "t": "Importance-weighted drift",
+        "d": "Not all drift matters. A small shift in the features the model leans on most is worse than many shifts in irrelevant ones."
+      },
+      {
+        "t": "Promotion requires significance",
+        "d": "Paired bootstrap on the same holdout: both models are scored on the same resamples, which keeps the interval tight enough to be useful."
+      },
+      {
+        "t": "Train inside the container",
+        "d": "MLflow's SQLite store keeps absolute paths; copying the host registry broke model loading. The image now trains on its own filesystem."
+      },
+      {
+        "t": "Aliases, not stages",
+        "d": "champion/challenger aliases, MLflow's current API, instead of the deprecated stages."
+      }
+    ],
+    "limitations": [
+      "Each retraining run rebuilds the registry from scratch; production would use a shared MLflow server (Postgres + object storage).",
+      "No active alerting: drift shows up in the API and the CI summary. Next step: notify on Slack."
+    ],
+    "captions": [
+      "Per-column drift: only 3 of 19 columns drifted (below the 30% trigger), but they are the model's critical features",
+      "Drift report generated by Evidently",
+      "API: prediction, model history and drift status"
+    ]
+  },
+  "retail-forecast": {
+    "title": "Retail Demand Forecasting",
+    "kind": "Technical portfolio · Machine Learning",
+    "tagline": "Daily forecasts per store and category with SARIMAX, LightGBM and the Chronos-2 foundation model, in a fair 28-day benchmark that exposed leakage in the original result.",
+    "role": "Solo project: data modeling, models, evaluation and API.",
+    "highlights": [
+      {
+        "v": "−36%",
+        "l": "RMSE with zero-shot Chronos-2 vs SARIMAX"
+      },
+      {
+        "v": "10",
+        "l": "models in the same 28-day-ahead benchmark"
+      },
+      {
+        "v": "1",
+        "l": "leak found and fixed in the original result"
+      }
+    ],
+    "problem": [
+      "A retailer needs short-term demand forecasts per store and category to plan inventory without stockouts or overstock. The question isn't just \"which model is better\", but whether the extra complexity of ML pays off, measured with real numbers on a period the model never saw."
+    ],
+    "solution": [
+      "Two years of daily sales are aggregated in **DuckDB** (standing in for BigQuery) and reindexed to a full calendar: 25 series × 731 days.",
+      "A **fair benchmark** has every model forecast the same 28 days from the same cutoff, without seeing any actual sales after it: seasonal naive, **SARIMAX** with and without covariates, direct **LightGBM**, and zero-shot **Chronos-2** (Amazon) with known-future covariates."
+    ],
+    "flow": [
+      "Raw CSV (73k rows)",
+      "DuckDB: store × category × day aggregation",
+      "Single cutoff: 28 days ahead, no actuals",
+      "SARIMAX · LightGBM · zero-shot Chronos-2",
+      "Leakage audit and FastAPI /predict"
+    ],
+    "results": [
+      "**Honest revision:** LightGBM's original 19.7% gain came from comparing a one-day-ahead model (reading yesterday's actual sales) with a 28-day one. Even after fixing that, only LightGBM kept the gain — a sign of leakage.",
+      "**The leak:** each point sums 1–14 product records (r = 0.74 with sales), and promo_ratio is a fraction over that count. The trees read how many products went into the sum, not the effect of promotion.",
+      "**Without that signal, every model ties at ~350 RMSE** (SARIMAX, LightGBM and Chronos-2). Per-product sales have autocorrelation ≈ 0: the synthetic dataset has no temporal signal.",
+      "**With the planned assortment stated explicitly**, LightGBM reaches 228 and **Chronos-2 with no training at all reaches 223.5 (−36%)**, the best result, in under 2 s on CPU, beating SARIMAX on 25 of 25 series.",
+      "**API:** p50 of 6 ms and p95 of 10 ms."
+    ],
+    "decisions": [
+      {
+        "t": "Same horizon for everyone",
+        "d": "Every model forecasts the same 28 days from the same cutoff; no model gets to see yesterday's sales while another forecasts the whole month."
+      },
+      {
+        "t": "Distrust the jump",
+        "d": "When only one model benefits from a variable the others ignore, the working hypothesis is leakage until proven otherwise. It was."
+      },
+      {
+        "t": "Chronos-2 with covariates",
+        "d": "Accepts known-future covariates (future_df), runs on CPU and is Apache-2.0; heavy dependencies stay out of the API image."
+      },
+      {
+        "t": "DuckDB instead of BigQuery",
+        "d": "Same columnar SQL model with zero cloud setup; the aggregation query runs unchanged on BigQuery."
+      }
+    ],
+    "limitations": [
+      "/predict still serves the original one-step LightGBM; the next step is moving it to the assortment-aware model (or Chronos-2).",
+      "Synthetic Kaggle dataset with no real temporal signal; the lesson is in the method, not the number.",
+      "A single 28-day cutoff, no multi-window walk-forward."
+    ],
+    "captions": [
+      "The leak (sales × number of products summed) and the fair 28-day benchmark with SARIMAX, LightGBM and Chronos-2",
+      "Interactive API documentation (Swagger)"
+    ]
+  },
+  "finance-dashboard": {
+    "title": "Financial Dashboard",
+    "kind": "Technical portfolio · Data & BI",
+    "tagline": "BI dashboard with a P&L, goal tracking, product Pareto analysis and churn by contract type, powered by automatic ETL and an API.",
+    "role": "Solo project: ETL, API, front end and tests.",
+    "highlights": [
+      {
+        "v": "4",
+        "l": "business views in a single dashboard"
+      },
+      {
+        "v": "570 ms",
+        "l": "to run the full ETL at startup"
+      },
+      {
+        "v": "15×",
+        "l": "churn gap hidden inside the overall average"
+      }
+    ],
+    "problem": [
+      "An operations team needs four views over the same data without building a spreadsheet every time: a simplified P&L, progress against a growth target, a product ranking with a Pareto curve and churn by contract type. The original prototype ran only in the browser and depended on manual CSV upload."
+    ],
+    "solution": [
+      "I turned the prototype into a service: an **automatic ETL** loads and cleans two public datasets (Superstore and Telco) into **DuckDB** every time the process starts, and a **FastAPI** service exposes four filterable endpoints.",
+      "The vanilla JavaScript front end with **ECharts** kept the prototype's design, but now consumes the API instead of an uploaded file."
+    ],
+    "flow": [
+      "Superstore (9.9k) and Telco (7k) CSVs",
+      "ETL: cleaning and standardization",
+      "DuckDB warehouse",
+      "FastAPI /dre /metas /produtos /churn",
+      "ECharts front end"
+    ],
+    "results": [
+      "**P&L:** R$ 2.30M revenue, R$ 286k profit and a 12.47% margin.",
+      "**Goals:** 95.5% cumulative attainment against an 8% monthly target; 21 of 47 months hit the goal.",
+      "**Churn:** 26.5% overall, but **42.7% on month-to-month contracts versus 2.8% on two-year contracts**, a gap of more than 15× that the average hides.",
+      "**Full ETL in ~570 ms** and endpoints with p50 between 2 and 9 ms."
+    ],
+    "decisions": [
+      {
+        "t": "ETL with no button",
+        "d": "The pipeline runs in FastAPI's lifespan on every startup: no manual step, no upload."
+      },
+      {
+        "t": "Filter in memory",
+        "d": "At this volume, pandas boolean masks are simpler and faster than a DuckDB round-trip per request."
+      },
+      {
+        "t": "Honest about the data",
+        "d": "The P&L is a simplified view (the dataset doesn't break down costs), and goals are a what-if parameter; both points are documented."
+      }
+    ],
+    "limitations": [
+      "The two datasets share no key, so sales and churn are independent views.",
+      "DuckDB stands in for BigQuery; the warehouse SQL would run unchanged in the cloud."
+    ],
+    "captions": [
+      "P&L: KPIs, waterfall chart and monthly trend",
+      "Products: top 10, treemap and Pareto curve",
+      "Churn by contract type and by tenure"
+    ]
+  },
+  "literacy-pipeline": {
+    "title": "Child Literacy Data Pipeline",
+    "kind": "FIAP postgraduate · Phase 2",
+    "tagline": "Medallion-architecture pipeline (Bronze, Silver, Gold) on BigQuery integrating Brazil's official literacy targets and student microdata, with batch and streaming ingestion.",
+    "role": "Group Tech Challenge for the AI Science postgraduate program (FIAP).",
+    "highlights": [
+      {
+        "v": "3.9M",
+        "l": "student rows processed"
+      },
+      {
+        "v": "35+",
+        "l": "quality checks that block the pipeline"
+      },
+      {
+        "v": "US$ 0",
+        "l": "per month, running on GCP's free tier"
+      }
+    ],
+    "problem": [
+      "Brazil's National Literate Child Commitment aims to have every child literate by the end of 2nd grade by 2030. Tracking progress means joining national, state and municipal targets with educational and territorial microdata spread across different sources."
+    ],
+    "solution": [
+      "A three-layer **BigQuery** pipeline: **Bronze** holds raw data ingested through federated queries to the public Base dos Dados; **Silver** deduplicates, normalizes and integrates; **Gold** provides ready analytical tables (state ranking, time series, municipality panel).",
+      "Besides batch, there is **streaming** ingestion via Pub/Sub. GitHub Actions orchestrates the run, and a validation step fails the workflow when quality checks fail. The project also documents a target enterprise architecture (Airflow, Dataflow, Iceberg) with the trade-offs of each choice."
+    ],
+    "flow": [
+      "Base dos Dados (INEP) + Pub/Sub events",
+      "Bronze: idempotent ingestion",
+      "Silver: dedup, normalization, integration",
+      "Gold: analytical tables",
+      "Validation: 35+ blocking checks"
+    ],
+    "results": [
+      "**~3.9 million student rows** processed end to end.",
+      "**35+ quality checks** (duplicates, nulls in critical columns, cross-layer consistency) that fail the workflow automatically.",
+      "**Zero cost:** free load jobs, explicit SELECTs, partitioning and clustering to scan less data.",
+      "**Free streaming:** micro-batches via load jobs instead of paid insertAll.",
+      "AS-IS and TO-BE architecture documented with C4 diagrams and a FinOps analysis."
+    ],
+    "decisions": [
+      {
+        "t": "Free tier first",
+        "d": "At the current volume, BigQuery as a single platform delivers enough performance at zero cost. The enterprise evolution was designed, not over-built."
+      },
+      {
+        "t": "Idempotency",
+        "d": "WRITE_TRUNCATE on every load: running the pipeline twice yields the same result."
+      },
+      {
+        "t": "Per-layer null policy",
+        "d": "Structural nulls (INEP confidentiality) are preserved and reported, not zeroed; only keys are mandatory."
+      }
+    ],
+    "limitations": [
+      "GitHub Actions orchestration, adequate for the volume; the target design uses Airflow (Cloud Composer).",
+      "Dashboards and API left as future work, described in the TO-BE architecture."
+    ],
+    "captions": [
+      "Context diagram (C4 level 1) of the implemented architecture",
+      "Container diagram (C4 level 2): Bronze, Silver and Gold layers"
+    ]
+  },
+  "literacy-model": {
+    "title": "Child Literacy Prediction",
+    "kind": "FIAP postgraduate · Phase 3",
+    "tagline": "Model predicting the risk of a child not becoming literate from 3.35M Brazilian education records, with rigorous leakage control and threshold tuning for outreach programs.",
+    "role": "Group Tech Challenge. On top of a teammate's base, I added Optuna tuning, leakage fixes, the official targets and the decision threshold.",
+    "highlights": [
+      {
+        "v": "3.35M",
+        "l": "student records (SAEB 2023 and 2024)"
+      },
+      {
+        "v": "76.6%",
+        "l": "of at-risk students identified with the business threshold"
+      },
+      {
+        "v": "+9.8 pp",
+        "l": "risk coverage from threshold tuning"
+      }
+    ],
+    "problem": [
+      "Public administrators need to **anticipate** which children and regions are at risk of missing the literacy bar (743 points on SAEB) to target outreach and tutoring. Here, missing a child who needs support costs more than including one who didn't."
+    ],
+    "solution": [
+      "Supervised models (Logistic Regression, Random Forest and XGBoost) on Phase 2's Gold layer enriched with the School Census, tuned with **Optuna** and cross-validation **grouped by student**.",
+      "Most of the effort went into **hunting data leakage**: five sources were identified and fixed. The decision threshold was tuned to the business rule, prioritizing recall on the at-risk class."
+    ],
+    "flow": [
+      "Gold layer (Phase 2) + School Census",
+      "Leakage audit",
+      "Optuna with StratifiedGroupKFold",
+      "Champion Random Forest + SHAP",
+      "Threshold tuning for outreach"
+    ],
+    "results": [
+      "**Random Forest:** test ROC-AUC 0.6882 (670k records), practically equal to cross-validation (0.6887), a sign of no leakage.",
+      "**Threshold 0.55:** coverage of at-risk students rises from 66.8% to **76.6%** (+9.8 pp) at a cost of 2.3 pp accuracy.",
+      "**Leakage caught:** a TargetEncoder pushed test AUC **above** cross-validation, the classic leakage signature. The change was reverted.",
+      "**Negative result documented:** 13 School Census variables added no predictive gain (+0.00006 AUC), and that was reported instead of hidden.",
+      "**494 municipalities** would need to improve by more than 7 pp per year until 2030 to meet the target."
+    ],
+    "decisions": [
+      {
+        "t": "Test above validation = suspect",
+        "d": "Any gain where test beat cross-validation was treated as possible leakage and checked with an A/B test before being accepted."
+      },
+      {
+        "t": "Input vs outcome",
+        "d": "Same-year variables are only used if they are inputs (infrastructure, staff); outcomes such as failure rates are lagged so they don't leak the cohort's own result."
+      },
+      {
+        "t": "Importance is not contribution",
+        "d": "Redundant variables split Random Forest importance without adding predictive power; the SHAP reading accounts for that."
+      }
+    ],
+    "limitations": [
+      "Moderate AUC (~0.69): individual performance depends on factors not present in public data.",
+      "Hyperparameters weren't re-tuned for the enrichment A/B, a conservative, documented choice."
+    ],
+    "captions": [
+      "Random Forest SHAP: what pushes the prediction toward literate or not",
+      "Literacy rate by state",
+      "Projected pace required to meet the 2030 targets"
+    ]
+  },
+  "nps-predictive": {
+    "title": "Predictive NPS for E-commerce",
+    "kind": "FIAP postgraduate · Phase 1",
+    "tagline": "Analysis of the operational factors that drag customer satisfaction down, and a model that predicts satisfied vs dissatisfied customers before the NPS survey.",
+    "role": "Group Tech Challenge for the AI Science postgraduate program (FIAP).",
+    "highlights": [
+      {
+        "v": "0.864",
+        "l": "AUC-ROC with the chosen interpretable model"
+      },
+      {
+        "v": "−0.60",
+        "l": "correlation between delivery delay and NPS"
+      },
+      {
+        "v": "6.9 → 4.6",
+        "l": "average NPS after just 1 day of delay"
+      }
+    ],
+    "problem": [
+      "NPS only arrives after the experience is over. The company wanted to know **what** drives satisfaction down and to act **before** the survey on customers likely to become detractors."
+    ],
+    "solution": [
+      "Business-oriented EDA over 2,500 orders and binary classification (satisfied: NPS ≥ 7). Variables that would leak the outcome (internal CSAT and 30-day repurchase) were deliberately excluded.",
+      "Among Random Forest, Gradient Boosting and Logistic Regression, **Logistic Regression** was chosen: nearly the same AUC, far better class balance and direct interpretation of dissatisfaction drivers."
+    ],
+    "flow": [
+      "2,500 orders with operational data",
+      "Business-oriented EDA",
+      "Removal of leaking variables",
+      "Comparison of 3 classifiers",
+      "Action simulation over the customer base"
+    ],
+    "results": [
+      "**80% of customers are detractors**, for a company NPS of about −66.",
+      "**Delivery delay is the main driver** (−0.60 correlation): with 1 day of delay, average NPS drops from 6.9 to 4.6.",
+      "Customers with no complaints average NPS 8.5. Region and age do **not** differentiate NPS: the problem is operational.",
+      "**Logistic Regression:** AUC 0.864 with 0.74 recall on satisfied customers, versus 0.26 for Random Forest (AUC 0.877)."
+    ],
+    "decisions": [
+      {
+        "t": "AUC isn't everything",
+        "d": "Random Forest had slightly higher AUC but barely recognized satisfied customers. The chosen model balances the classes and explains its decisions."
+      },
+      {
+        "t": "Preventing leakage",
+        "d": "Internal CSAT and 30-day repurchase only exist after the experience, so they were kept out of the features."
+      }
+    ],
+    "limitations": [
+      "2,500-record dataset provided by the challenge, academic in scope.",
+      "Notebook-based project, without an API or deployment."
+    ],
+    "captions": [
+      "Impact of delivery delay on NPS",
+      "Correlation of operational variables with NPS",
+      "Classification model comparison"
+    ]
+  }
+}

@@ -1,0 +1,786 @@
+{
+  "master-click-condo": {
+    "title": "Master Click Condo",
+    "kind": "Produto próprio · em produção",
+    "tagline": "SaaS de gestão de condomínio: o porteiro fotografa a etiqueta da encomenda, o sistema identifica o morador e avisa pelo WhatsApp em segundos.",
+    "role": "Produto próprio: levantamento com o cliente, arquitetura, desenvolvimento, deploy e operação.",
+    "highlights": [
+      {
+        "v": "40/40",
+        "l": "etiquetas lidas pelo OCR no benchmark (Tesseract: 26/40)"
+      },
+      {
+        "v": "94–95%",
+        "l": "de acerto na 1ª sugestão de morador"
+      },
+      {
+        "v": "7,8 mil",
+        "l": "fotos de encomendas migradas sem falha"
+      }
+    ],
+    "problem": [
+      "Na portaria, cada encomenda era anotada à mão e o morador era avisado por interfone ou telefone. Com centenas de moradores isso vira fila no balcão, erro de digitação, encomenda esquecida por dias e nenhum registro confiável de quem retirou o quê."
+    ],
+    "solution": [
+      "Uma aplicação web com três perfis (portaria, síndico e administrador). O porteiro tira uma foto da etiqueta; um serviço de OCR próprio lê o texto, o sistema encontra o morador certo cruzando bloco, apartamento, nome e histórico, e dispara a mensagem pela **API oficial do WhatsApp** com a foto do pacote. Na retirada, fica registrado quem pegou e quando.",
+      "Pelo chatbot do WhatsApp o morador consulta as encomendas pendentes e cadastra ou cancela visitantes. O síndico acompanha tudo em painéis com filtros, histórico completo e relatórios."
+    ],
+    "flow": [
+      "Foto da etiqueta pela câmera do celular",
+      "OCR com PaddleOCR na VPS (IA de visão só como reserva)",
+      "Casamento com o morador: busca fuzzy (pg_trgm) + histórico",
+      "Aviso no WhatsApp Cloud API com a foto",
+      "Retirada registrada e painéis do síndico"
+    ],
+    "results": [
+      "**Em produção** num condomínio real, com cerca de 275 moradores cadastrados.",
+      "**OCR próprio:** o PaddleOCR leu 40/40 etiquetas no benchmark contra 26/40 do Tesseract, e eliminou um custo estimado de ~R$ 80/mês com IA de visão.",
+      "**94–95% de acerto** na primeira sugestão de morador, combinando bloco, apartamento, nome e histórico de entregas.",
+      "**Storage otimizado:** 7,8 mil fotos migradas para Cloudflare R2 sem nenhuma falha; o storage do banco caiu de 1,99 GB para 27 MB.",
+      "**Chatbot de WhatsApp** com consulta de encomendas e cadastro de visitantes (inclusive recorrentes), com a assinatura da Meta validada em cada webhook."
+    ],
+    "decisions": [
+      {
+        "t": "WhatsApp oficial em vez de API não oficial",
+        "d": "A integração não oficial teve o número desconectado várias vezes pelo WhatsApp. Migrei para a Cloud API da Meta, que virou o canal único; o SMS, que era o plano B, foi removido."
+      },
+      {
+        "t": "OCR primeiro, IA como reserva",
+        "d": "PaddleOCR auto-hospedado resolve a grande maioria das etiquetas com custo zero. A IA de visão (Claude) só entra se o OCR cair ou se o porteiro pedir, com timeout de 20 s."
+      },
+      {
+        "t": "Segurança e LGPD desde o início",
+        "d": "Row Level Security no Postgres com testes de isolamento entre condomínios, CSP com nonce, trilha de auditoria com dados pessoais mascarados, retenção de logs de acesso e anonimização de ex-moradores após 1 ano."
+      },
+      {
+        "t": "Operação de verdade",
+        "d": "Backup diário com teste de restauração automático todo mês e healthcheck a cada 10 minutos com alerta no celular."
+      }
+    ],
+    "limitations": [
+      "Repositório privado, por ser um produto com cliente. Posso mostrar o código numa conversa técnica.",
+      "Próximos passos: reserva de áreas comuns e integração com o leitor facial da portaria para avisar sobre encomendas pendentes."
+    ],
+    "captions": []
+  },
+  "prumo": {
+    "title": "Prumo",
+    "kind": "Produto próprio · em produção",
+    "tagline": "PWA de acompanhamento pós-cirurgia bariátrica: dieta, água, suplementos, treino e evolução reunidos em um app instalável que funciona offline.",
+    "role": "Produto próprio: concepção, design, desenvolvimento e deploy. Uso diário.",
+    "highlights": [
+      {
+        "v": "98",
+        "l": "de performance no Lighthouse mobile (acessibilidade 100)"
+      },
+      {
+        "v": "90+",
+        "l": "testes automatizados, incluindo isolamento de dados no banco"
+      },
+      {
+        "v": "Offline",
+        "l": "PWA instalável, com push agendado no próprio banco"
+      }
+    ],
+    "problem": [
+      "Depois da bariátrica, o paciente precisa seguir por meses uma rotina rígida: várias refeições pequenas, meta de água, suplementos, treino e pesagens frequentes. Isso costuma ficar espalhado entre o PDF do nutricionista, anotações em papel e apps genéricos que não conversam entre si."
+    ],
+    "solution": [
+      "Um PWA mobile-first que concentra o dia numa única tela, **Hoje**: refeições da dieta, água com lembretes, suplementos, treino do dia com cronômetro de descanso e registros pendentes.",
+      "Além disso: diário alimentar com foto, pesagem, medidas, bioimpedância, fotos de progresso, sintomas, exames, calendário, lista de compras gerada a partir da dieta, gamificação e um PDF de evolução para levar à consulta."
+    ],
+    "flow": [
+      "Onboarding (cirurgia, metas, rotina)",
+      "Plano: dieta versionada, treinos e suplementos",
+      "Tela Hoje + notificações push",
+      "Registros: diário com foto, peso, medidas",
+      "Evolução em gráficos e PDF"
+    ],
+    "results": [
+      "**No ar em prumofit.com.br**, em uso diário com dieta de 6 refeições, 3 suplementos e treino de 5 dias.",
+      "**Lighthouse mobile 98/100/100** (performance, acessibilidade e boas práticas).",
+      "**90+ testes automatizados**: unitários (Vitest) e de Row Level Security, garantindo que um usuário nunca lê dados de outro.",
+      "**Push sem servidor extra:** lembretes agendados no próprio Postgres (pg_cron + Vault).",
+      "**LGPD:** o próprio usuário exporta os dados ou exclui a conta."
+    ],
+    "decisions": [
+      {
+        "t": "Dados de saúde protegidos no banco",
+        "d": "Toda tabela com Row Level Security e testes que tentam ler dados de outro usuário. A regra fica no banco, não só no front-end."
+      },
+      {
+        "t": "Dieta versionada",
+        "d": "Mudar o plano cria uma nova versão via função no banco, então o histórico de dias anteriores continua fiel ao plano daquela época."
+      },
+      {
+        "t": "PWA em vez de app nativo",
+        "d": "Instalável, funciona offline, sem loja de apps e com um único código para Android, iOS e desktop."
+      }
+    ],
+    "limitations": [
+      "Repositório privado.",
+      "Próximos passos: e-mail transacional próprio antes de abrir cadastro ao público, testes E2E automatizados e monitoramento de erros."
+    ],
+    "captions": []
+  },
+  "my-commander-mtg": {
+    "title": "My Commander MTG",
+    "kind": "Projeto pessoal · em produção",
+    "tagline": "PWA para jogadores de Magic: The Gathering (formato Commander): cartas em português, construtor de decks com validação, contador de partida e assistente de regras com IA.",
+    "role": "Projeto pessoal: produto, design e desenvolvimento.",
+    "highlights": [
+      {
+        "v": "349",
+        "l": "trechos das regras oficiais indexados para o RAG"
+      },
+      {
+        "v": "R$ 0",
+        "l": "de custo com IA (fallback entre provedores e teto diário)"
+      },
+      {
+        "v": "2–6",
+        "l": "jogadores no modo partida, com o celular na mesa"
+      }
+    ],
+    "problem": [
+      "Uma partida de Commander exige várias ferramentas ao mesmo tempo: busca de cartas (quase sempre só em inglês), montagem e validação de deck, contador de vida e um livro de regras com mais de 200 páginas."
+    ],
+    "solution": [
+      "Um PWA único, pensado para o celular deitado na mesa. Busca de cartas com o texto oficial em português (ou tradução por IA guardada em cache), decks com validação completa do formato, importação do Moxfield e do Arena, estatísticas, combos e sugestões de troca.",
+      "O **modo partida** controla de 2 a 6 jogadores com dano de comandante, veneno e contadores. O **assistente de regras** responde perguntas com base nas Comprehensive Rules oficiais e cita o número da regra."
+    ],
+    "flow": [
+      "Comprehensive Rules divididas em trechos",
+      "Embeddings no Postgres (pgvector)",
+      "Pergunta + glossário PT → busca semântica",
+      "LLM (Gemini, com Groq de reserva)",
+      "Resposta citando o número da regra"
+    ],
+    "results": [
+      "**No ar em mtg.hitalouzan.tech**, com login por e-mail e Google.",
+      "**RAG sobre as regras oficiais:** 349 trechos e glossário de 88 termos em português; toda resposta cita a regra que a sustenta.",
+      "**IA com custo zero:** Gemini com fallback automático para Groq e teto global de 1.500 chamadas por dia.",
+      "**Auditoria de segurança:** CSP e HSTS, privilégio mínimo no banco e isolamento entre usuários testado.",
+      "**Offline:** decks ficam no aparelho (IndexedDB) e sincronizam entre dispositivos quando há conexão."
+    ],
+    "decisions": [
+      {
+        "t": "Fallback entre provedores de LLM",
+        "d": "Não depender de um único free tier: se o Gemini falhar ou estourar a cota, a chamada vai para o Groq, e um teto diário global impede custo surpresa."
+      },
+      {
+        "t": "Tradução em cache compartilhado",
+        "d": "Quando a carta não tem impressão oficial em português, a IA traduz uma vez e o resultado fica salvo para todos os usuários."
+      },
+      {
+        "t": "Local primeiro, nuvem depois",
+        "d": "Os dados vivem no aparelho (Dexie) e sincronizam com o Supabase, então o app abre na mesa mesmo sem internet."
+      }
+    ],
+    "limitations": [
+      "Repositório privado.",
+      "Conteúdo de fã não oficial, permitido pela Política de Conteúdo de Fãs da Wizards of the Coast; dados de cartas da Scryfall."
+    ],
+    "captions": [
+      "Busca de cartas com a impressão oficial em português",
+      "Página da carta: texto em PT ou EN, identidade e legalidade",
+      "Modo partida para 4 jogadores, com o celular deitado na mesa"
+    ]
+  },
+  "voc-rag-olist": {
+    "title": "Voice of Customer com RAG",
+    "kind": "Pós-graduação FIAP · Fase 4 · demo online",
+    "tagline": "Assistente que responde perguntas de gestores sobre 42 mil avaliações de clientes da Olist, citando a avaliação que sustenta cada afirmação e recusando quando não há evidência.",
+    "role": "Tech Challenge em grupo da pós em IA Science (FIAP). Responsável pelo desenvolvimento técnico e pelo deploy.",
+    "highlights": [
+      {
+        "v": "13/13",
+        "l": "perguntas do escopo respondidas com citações"
+      },
+      {
+        "v": "9/9",
+        "l": "perguntas fora do escopo recusadas"
+      },
+      {
+        "v": "0,92",
+        "l": "de precisão@5 na recuperação"
+      }
+    ],
+    "problem": [
+      "A Olist tem cerca de 100 mil pedidos avaliados. A nota de 1 a 5 mostra **quanto** o cliente ficou satisfeito, mas o **porquê** está no texto livre: atraso, produto diferente do anunciado, embalagem, atendimento. Ler 42 mil comentários à mão não escala, e um chatbot genérico inventaria respostas."
+    ],
+    "solution": [
+      "Os comentários viram uma base de conhecimento consultável. O gestor pergunta em linguagem natural, por exemplo \"o que os clientes relatam sobre problemas de entrega?\", e recebe uma síntese por temas em que **cada afirmação cita a avaliação de origem**, que pode ser aberta e conferida na tela.",
+      "Perguntas quantitativas (rankings, percentuais) não passam pelo LLM: vão para contagem exata em pandas sobre a base inteira. Um painel mostra cada etapa do pipeline: filtros, candidatos, similaridade e o texto enviado ao modelo."
+    ],
+    "flow": [
+      "Pergunta interpretada: rota, filtros e consulta semântica",
+      "Embedding local (MiniLM multilíngue)",
+      "ChromaDB com filtros de metadados na própria busca",
+      "Limiar de relevância + MMR: 10 avaliações diversas",
+      "LLM responde citando [R#] ou recusa"
+    ],
+    "results": [
+      "**13/13** perguntas do escopo tiveram evidência suficiente e foram respondidas com citações.",
+      "**9/9** perguntas fora do escopo recusadas: 8 barradas antes do LLM (sem custo) e 1 pelo próprio modelo.",
+      "**Precisão@5 de 0,92** com a consulta híbrida, contra 0,74 usando só a pergunta original.",
+      "**~2 s** de tempo médio de geração com Gemini Flash-Lite.",
+      "Insight de negócio: 25,6% das avaliações com texto são reclamações, e 40,2% delas vêm de pedidos atrasados ou não entregues."
+    ],
+    "decisions": [
+      {
+        "t": "Recusa em três camadas",
+        "d": "Fora do escopo (sem termo de compra), evidência fraca (menos de 3 avaliações abaixo do limiar de distância) e recusa do próprio modelo. Toda recusa explica o motivo."
+      },
+      {
+        "t": "Contar não é tarefa de LLM",
+        "d": "Um modelo que lê 10 avaliações não sabe contar 42 mil. Rankings e percentuais vão para pandas e saem exatos."
+      },
+      {
+        "t": "Filtro dentro da busca",
+        "d": "Nota, categoria e período entram no where do ChromaDB, então os vizinhos mais próximos já pertencem ao recorte pedido e categorias pequenas não ficam sem evidência."
+      },
+      {
+        "t": "Custo zero de embeddings",
+        "d": "MiniLM multilíngue rodando em CPU vetoriza as 42 mil avaliações em ~2 minutos, sem API paga."
+      }
+    ],
+    "limitations": [
+      "A precisão@5 usa um proxy lexical, não rótulos humanos.",
+      "A demo no Streamlit Community Cloud hiberna; o primeiro acesso pode levar cerca de um minuto."
+    ],
+    "captions": [
+      "Resposta com citações [R#]: cada afirmação aponta para a avaliação de origem",
+      "Painel inicial com os números que contextualizam as perguntas",
+      "Rastro da resposta: filtros, candidatos, similaridade e prompt enviado ao modelo"
+    ]
+  },
+  "ticket-triage": {
+    "title": "Triagem de Tickets: ML + Claude API",
+    "kind": "Portfólio técnico · IA aplicada",
+    "tagline": "Triagem híbrida de tickets de suporte: um classificador clássico roteia a custo quase zero, o Claude resume, avalia o sentimento e sugere a resposta, e os casos incertos vão para revisão humana.",
+    "role": "Projeto individual: modelagem, integração com LLM, API, testes e CI.",
+    "highlights": [
+      {
+        "v": "80%",
+        "l": "de cobertura conformal com 3,4 filas candidatas, de 10"
+      },
+      {
+        "v": "76,8%",
+        "l": "de acerto nos 16% de tickets roteados sozinhos"
+      },
+      {
+        "v": "US$ 2",
+        "l": "por 1.000 tickets processados pelo Claude"
+      }
+    ],
+    "problem": [
+      "Um time de suporte recebe centenas de tickets por dia, e cada um precisa ir para a fila certa com a prioridade certa. Passar todos por um LLM é lento e caro quando um modelo simples já acerta boa parte, mas confiar cegamente num modelo simples gera erro de roteamento."
+    ],
+    "solution": [
+      "Dividir o trabalho. Um **TF-IDF + Regressão Logística** define fila e prioridade. O **Claude (Haiku)** faz o que o modelo clássico não faz: resumo, sentimento, rascunho de resposta e uma justificativa que aponta quando o roteamento parece errado.",
+      "O limiar da revisão humana é **calibrado sem tocar no teste**: o menor limiar cuja acurácia tem limite inferior de 75% com 95% de confiança (Clopper-Pearson). Quem vai para revisão chega com uma **lista curta de filas por predição conformal**, que contém a fila certa em ~80% dos casos."
+    ],
+    "flow": [
+      "Ticket: assunto + corpo",
+      "Classificador: fila + prioridade + confiança",
+      "Limiar calibrado fora do teste (0,39)",
+      "Acima → Claude (resumo, sentimento, resposta)",
+      "Abaixo → revisão humana com filas candidatas"
+    ],
+    "results": [
+      "**Limiar calibrado (0,39):** 16,1% dos tickets roteados sozinhos com 76,8% de acerto no teste; os demais acertariam só 34,2%.",
+      "**Predição conformal (α = 0,20):** a promessa se cumpre no teste, com **80,0% de cobertura** e **3,4 filas em média** em vez de 10.",
+      "Classificador acima do baseline de classe majoritária: **+12,4 pp** na fila (10 classes) e **+9,8 pp** na prioridade.",
+      "**Custo medido na API real:** ≈ US$ 0,002 por ticket (≈ US$ 2 por mil). **Latência** do /classify: p50 de 3,35 ms.",
+      "Caso real: um ticket de senha bloqueada foi classificado como \"atendimento, prioridade baixa\" (confiança 0,22). Foi para revisão, e a justificativa do Claude apontou o mesmo erro sozinha."
+    ],
+    "decisions": [
+      {
+        "t": "Teste só para reportar",
+        "d": "O limiar antigo (0,40) tinha sido lido no mesmo teste usado para medir o acerto. Agora é calibrado em probabilidades out-of-fold do treino."
+      },
+      {
+        "t": "Conformal em vez de top-3 fixo",
+        "d": "O tamanho da lista se adapta à incerteza de cada ticket e vem com garantia de cobertura, não com um número escolhido no olho."
+      },
+      {
+        "t": "A confiança vem do modelo clássico",
+        "d": "Um LLM pedindo para \"dar uma nota de confiança\" não entrega um número calibrado. O predict_proba da regressão logística entrega."
+      },
+      {
+        "t": "Saída estruturada",
+        "d": "Respostas do Claude validadas com Pydantic (messages.parse), então a API nunca devolve texto solto."
+      }
+    ],
+    "limitations": [
+      "Teto de ~41% de acurácia na fila: separar 10 classes só pelo texto é difícil de verdade, e é por isso que o desenho é híbrido.",
+      "Cobertura conformal é marginal (média), não garantida por fila; o próximo passo é conformal por fila (Mondrian).",
+      "Fila de revisão em memória; em produção iria para Postgres. API sem autenticação (demo)."
+    ],
+    "captions": [
+      "Predição conformal: a cobertura prometida se cumpre no teste, e o custo é o número de filas que o humano vê",
+      "Acerto × cobertura por limiar de confiança, com o limiar calibrado em 0,39",
+      "Acurácia por fila no teste: onde o classificador clássico sofre",
+      "API documentada (Swagger): classificação, sugestão de resposta e fila de revisão"
+    ]
+  },
+  "churn-pipeline": {
+    "title": "Pipeline de Previsão de Churn",
+    "kind": "Portfólio técnico · Machine Learning",
+    "tagline": "Pipeline de ponta a ponta que estima a probabilidade de cancelamento de cada cliente de telecom, com explicação por SHAP e uma API pronta para produção.",
+    "role": "Projeto individual: EDA, modelagem, API, Docker e CI.",
+    "highlights": [
+      {
+        "v": "0,842",
+        "l": "de ROC-AUC no conjunto de teste"
+      },
+      {
+        "v": "−13%",
+        "l": "de Brier score com probabilidades calibradas"
+      },
+      {
+        "v": "+7%",
+        "l": "de valor da campanha com 16% menos contatos"
+      }
+    ],
+    "problem": [
+      "Operadoras perdem receita a cada cancelamento, e campanhas de retenção (desconto, ligação) só compensam quando miram em quem realmente vai sair. Deixar passar um cliente em risco custa mais do que abordar um cliente satisfeito, então o modelo é otimizado para **recall**, não para acurácia."
+    ],
+    "solution": [
+      "Limpeza e engenharia de features, uma regressão logística como baseline e um **XGBoost ajustado com Optuna** (30 trials, validação cruzada estratificada em 5 folds). Pré-processamento e modelo são serializados como **um único Pipeline do scikit-learn**, então a API nunca reimplementa feature engineering.",
+      "O score do XGBoost é **calibrado (isotônica, out-of-fold)** e vira probabilidade de verdade. Com ela, a API recomenda contatar o cliente só quando a **oferta de retenção tem valor esperado positivo**, e cada resposta traz as premissas de negócio usadas."
+    ],
+    "flow": [
+      "CSV bruto (Telco Customer Churn, 7 mil clientes)",
+      "Baseline logístico + XGBoost com Optuna",
+      "Calibração isotônica fora do teste",
+      "Valor esperado da oferta por cliente",
+      "FastAPI /predict em Docker, com CI"
+    ],
+    "results": [
+      "**XGBoost:** recall 0,762, F1 0,624, ROC-AUC 0,842 e PR-AUC 0,656 no teste (1.409 clientes, 26,5% de churn).",
+      "**Calibração:** o score médio era 0,388 para uma taxa real de 0,265 (efeito do scale_pos_weight). Calibrado, vai a 0,271, e o Brier cai de 0,159 para 0,138.",
+      "**Decisão por valor:** contatar quem tem valor esperado positivo alcança 452 clientes em vez de 540 e rende 7% mais que o limiar de 0,5, com premissas de negócio explícitas.",
+      "**Ganho de negócio:** contatando os 20% de clientes com maior risco, a retenção alcança 51% dos cancelamentos; com 40%, alcança 79%.",
+      "**SHAP confirma a EDA:** contrato mensal (0,571) e tempo de casa (0,344) dominam a decisão.",
+      "**API:** p50 de 13,5 ms; CI com ruff → pytest → build do Docker a cada push."
+    ],
+    "decisions": [
+      {
+        "t": "Recall acima de acurácia",
+        "d": "O custo de um falso negativo (cliente que sai sem ser abordado) é maior que o de um falso positivo."
+      },
+      {
+        "t": "Calibrar antes de pôr dinheiro",
+        "d": "Ranking não liga para calibração; valor esperado liga. Um calibrador separado mantém o modelo original intacto (o projeto de MLOps o reutiliza)."
+      },
+      {
+        "t": "Um único artefato",
+        "d": "ColumnTransformer + modelo num só Pipeline serializado: treino e produção usam exatamente a mesma transformação."
+      },
+      {
+        "t": "Validação na borda",
+        "d": "Pydantic rejeita categorias inválidas e tempo de casa negativo antes de chegar ao modelo."
+      }
+    ],
+    "limitations": [
+      "A política mira risco × valor, não quem responde à oferta: isso exige dados de tratamento/controle e um modelo de uplift, que este dataset não tem.",
+      "Premissas de negócio (taxa de retenção, custo, horizonte) são placeholders para um time de retenção trocar pelos números reais.",
+      "Métricas de um único split treino/teste; deploy em Cloud Run preparado, mas não publicado."
+    ],
+    "captions": [
+      "Calibração do score e valor da campanha por política de contato",
+      "Curva de ganho: contatando os 20% de maior risco, a retenção alcança 51% dos cancelamentos",
+      "Trade-off entre recall e precisão por limiar, e matriz de confusão no teste",
+      "SHAP summary: impacto de cada feature na previsão de churn",
+      "Ranking de importância das features (SHAP)",
+      "Documentação interativa da API (Swagger)"
+    ]
+  },
+  "churn-mlops": {
+    "title": "MLOps: Monitoramento, Registro e Retreino",
+    "kind": "Portfólio técnico · Machine Learning",
+    "tagline": "O que acontece depois do deploy: versionamento com MLflow, detecção de drift ponderada por importância e um retreino que só promove o modelo novo se ele for realmente melhor.",
+    "role": "Projeto individual, construído sobre o modelo de churn.",
+    "highlights": [
+      {
+        "v": "3/19",
+        "l": "colunas com drift: o gatilho ingênuo não pegou, o ponderado pegou"
+      },
+      {
+        "v": "IC 95%",
+        "l": "bootstrap pareado decide a promoção, não o número pontual"
+      },
+      {
+        "v": "11 ms",
+        "l": "de latência p50 servindo o modelo campeão"
+      }
+    ],
+    "problem": [
+      "Um modelo de churn que foi bem no lançamento perde qualidade em silêncio quando o comportamento dos clientes muda: uma promoção, um reajuste, um concorrente novo. Sem monitoramento, ninguém percebe até o estrago já estar feito. E retreinar automaticamente sem critério pode colocar em produção um modelo pior."
+    ],
+    "solution": [
+      "**MLflow** registra cada versão, com aliases de campeão e desafiante. Um monitor de drift com **Evidently** compara os dados novos com os de referência e, quando o drift importa, um pipeline retreina um candidato.",
+      "O candidato só vira campeão se o **intervalo de 95% (bootstrap pareado) do ganho de recall ficar acima de zero** num holdout fixo. Um workflow agendado no GitHub Actions roda o ciclo inteiro e publica o registro como artefato."
+    ],
+    "flow": [
+      "Modelo v1 registrado no MLflow como campeão",
+      "Dados novos chegam",
+      "Drift ponderado por importância (Evidently)",
+      "Retreino de um candidato",
+      "Governança: só promove se for melhor"
+    ],
+    "results": [
+      "**O achado principal:** o drift injetado em 3 de 19 colunas (contrato, tempo de casa e mensalidade, as 3 features mais importantes do modelo) ficou em 15,8%, abaixo de qualquer limiar \"% de colunas\" razoável. **O gatilho ingênuo não detectou.**",
+      "O gatilho final dispara se a fração geral passar do limiar **ou** se qualquer feature crítica derivar, e detectou o drift (motivo: critical_feature).",
+      "**Governança à prova de ruído:** o candidato v2 teve recall 0,016 maior (cerca de 6 clientes), mas o IC 95% do ganho foi **[−0,006; +0,038]**. Cruza o zero, então **não foi promovido**. Antes, a mesma comparação pontual dava resultados opostos em máquinas diferentes.",
+      "**Retreino agendado consertado:** o workflow falhava toda semana tentando commitar arquivos ignorados pelo git; agora publica o registro e o relatório de drift como artefato.",
+      "**API:** p50 de 10,77 ms servindo o modelo campeão do registro."
+    ],
+    "decisions": [
+      {
+        "t": "Drift ponderado por importância",
+        "d": "Nem todo drift importa. Uma mudança pequena nas features que mais pesam no modelo é mais grave que muitas mudanças em features irrelevantes."
+      },
+      {
+        "t": "Promover exige significância",
+        "d": "Bootstrap pareado no mesmo holdout: os dois modelos são avaliados nas mesmas reamostragens, o que deixa o intervalo estreito o bastante para ser útil."
+      },
+      {
+        "t": "Treinar dentro do container",
+        "d": "O SQLite do MLflow guarda caminhos absolutos; copiar o registro do host quebrava ao carregar o modelo. A imagem passou a treinar no próprio filesystem."
+      },
+      {
+        "t": "Aliases, não stages",
+        "d": "Uso de champion/challenger, a API atual do MLflow, em vez dos stages descontinuados."
+      }
+    ],
+    "limitations": [
+      "Cada execução do retreino recria o registro do zero; em produção seria um servidor MLflow compartilhado (Postgres + object storage).",
+      "Sem alerta ativo: o drift aparece na API e no resumo do CI. Próximo passo: avisar no Slack."
+    ],
+    "captions": [
+      "Drift por coluna: só 3 de 19 colunas derivaram (abaixo do gatilho de 30%), mas são as features críticas do modelo",
+      "Relatório de drift gerado pelo Evidently",
+      "API: previsão, histórico de modelos e status de drift"
+    ]
+  },
+  "retail-forecast": {
+    "title": "Previsão de Demanda no Varejo",
+    "kind": "Portfólio técnico · Machine Learning",
+    "tagline": "Previsão diária por loja e categoria com SARIMAX, LightGBM e o modelo de fundação Chronos-2, num benchmark justo de 28 dias que expôs um vazamento no resultado original.",
+    "role": "Projeto individual: modelagem de dados, modelos, avaliação e API.",
+    "highlights": [
+      {
+        "v": "−36%",
+        "l": "de RMSE com Chronos-2 zero-shot frente ao SARIMAX"
+      },
+      {
+        "v": "10",
+        "l": "modelos no mesmo benchmark de 28 dias à frente"
+      },
+      {
+        "v": "1",
+        "l": "vazamento encontrado e corrigido no resultado original"
+      }
+    ],
+    "problem": [
+      "Um varejista precisa prever a demanda de curto prazo por loja e categoria para planejar estoque sem ruptura nem excesso. A pergunta não é só \"qual modelo é melhor\", mas se a complexidade a mais de um modelo de ML compensa, medida com números reais num período que o modelo nunca viu."
+    ],
+    "solution": [
+      "Dois anos de vendas diárias são agregados num **DuckDB** (no papel de um BigQuery) e reindexados para um calendário completo: 25 séries × 731 dias.",
+      "Um **benchmark justo** coloca todos os modelos prevendo os mesmos 28 dias a partir do mesmo corte, sem ver nenhuma venda real depois dele: ingênuo sazonal, **SARIMAX** com e sem covariáveis, **LightGBM** direto e o **Chronos-2** (Amazon) zero-shot, com covariáveis conhecidas no futuro."
+    ],
+    "flow": [
+      "CSV bruto (73 mil linhas)",
+      "DuckDB: agregação loja × categoria × dia",
+      "Corte único: 28 dias à frente, sem ver vendas reais",
+      "SARIMAX · LightGBM · Chronos-2 zero-shot",
+      "Auditoria de vazamento e FastAPI /predict"
+    ],
+    "results": [
+      "**Revisão honesta:** o ganho original de 19,7% do LightGBM vinha de comparar um modelo de 1 dia à frente (que lia a venda real de ontem) com um de 28 dias. Mesmo corrigido, o ganho persistia só no LightGBM, sinal de vazamento.",
+      "**O vazamento:** cada ponto soma de 1 a 14 registros de produto (r = 0,74 com as vendas), e o promo_ratio é uma fração sobre essa contagem. A árvore \"lia\" quantos produtos entraram na soma, não o efeito da promoção.",
+      "**Sem essa pista, todos empatam em ~350 de RMSE** (SARIMAX, LightGBM e Chronos-2). A venda por produto tem autocorrelação ≈ 0: o dataset sintético não tem sinal temporal.",
+      "**Com o sortimento planejado explícito**, o LightGBM vai a 228 e o **Chronos-2 sem nenhum treino chega a 223,5 (−36%)**, melhor resultado, em menos de 2 s em CPU, e vence o SARIMAX em 25 de 25 séries.",
+      "**API:** p50 de 6 ms e p95 de 10 ms."
+    ],
+    "decisions": [
+      {
+        "t": "Benchmark no mesmo horizonte",
+        "d": "Todos os modelos preveem os mesmos 28 dias a partir do mesmo corte; nada de um modelo ver a venda de ontem enquanto o outro prevê o mês inteiro."
+      },
+      {
+        "t": "Desconfiar do salto",
+        "d": "Quando só um modelo aproveita uma variável que os outros ignoram, a hipótese é vazamento até prova em contrário. Foi."
+      },
+      {
+        "t": "Chronos-2 com covariáveis",
+        "d": "Aceita covariáveis conhecidas no futuro (future_df), roda em CPU e tem licença Apache-2.0; dependências pesadas ficam fora da imagem da API."
+      },
+      {
+        "t": "DuckDB no lugar do BigQuery",
+        "d": "Mesmo modelo de SQL colunar e zero configuração de nuvem; a query de agregação roda igual no BigQuery."
+      }
+    ],
+    "limitations": [
+      "O /predict ainda serve o LightGBM original de 1 passo; o próximo passo é migrar para o modelo com sortimento explícito (ou o Chronos-2).",
+      "Dataset sintético do Kaggle sem sinal temporal real; a lição vale pelo método, não pelo número.",
+      "Um único corte de 28 dias, sem walk-forward em várias janelas."
+    ],
+    "captions": [
+      "O vazamento (vendas × nº de produtos somados) e o benchmark justo de 28 dias com SARIMAX, LightGBM e Chronos-2",
+      "Documentação interativa da API (Swagger)"
+    ]
+  },
+  "finance-dashboard": {
+    "title": "Dashboard Financeiro",
+    "kind": "Portfólio técnico · Dados & BI",
+    "tagline": "Painel de BI com DRE, metas, curva ABC de produtos e churn por tipo de contrato, alimentado por um ETL automático e uma API.",
+    "role": "Projeto individual: ETL, API, frontend e testes.",
+    "highlights": [
+      {
+        "v": "4",
+        "l": "visões de negócio num único painel"
+      },
+      {
+        "v": "570 ms",
+        "l": "para rodar o ETL completo na inicialização"
+      },
+      {
+        "v": "15×",
+        "l": "de diferença de churn escondida na média geral"
+      }
+    ],
+    "problem": [
+      "Um time de operações precisa de quatro visões sobre os mesmos dados sem montar planilha toda vez: DRE simplificada, progresso contra uma meta de crescimento, ranking e curva de Pareto de produtos e churn por tipo de contrato. O protótipo original rodava só no navegador e dependia de upload manual de CSV."
+    ],
+    "solution": [
+      "Transformei o protótipo num serviço: um **ETL automático** carrega e limpa dois datasets públicos (Superstore e Telco) num **DuckDB** sempre que o processo sobe, e uma **API FastAPI** expõe quatro endpoints com filtros.",
+      "O frontend em JavaScript puro com **ECharts** manteve o design do protótipo, mas agora consome a API em vez de um arquivo enviado."
+    ],
+    "flow": [
+      "CSVs Superstore (9,9 mil) e Telco (7 mil)",
+      "ETL: limpeza e padronização",
+      "Warehouse DuckDB",
+      "FastAPI /dre /metas /produtos /churn",
+      "Frontend com ECharts"
+    ],
+    "results": [
+      "**DRE:** receita de R$ 2,30 milhões, lucro de R$ 286 mil e margem de 12,47%.",
+      "**Metas:** 95,5% de atingimento acumulado com meta de 8% ao mês; 21 de 47 meses bateram a meta.",
+      "**Churn:** 26,5% no geral, mas **42,7% no contrato mensal contra 2,8% no de dois anos**, uma diferença de mais de 15 vezes que a média esconde.",
+      "**ETL completo em ~570 ms** e endpoints com p50 entre 2 e 9 ms."
+    ],
+    "decisions": [
+      {
+        "t": "ETL sem botão",
+        "d": "O pipeline roda no lifespan do FastAPI a cada inicialização: nenhum passo manual, nenhum upload."
+      },
+      {
+        "t": "Filtrar em memória",
+        "d": "Com esse volume, máscara booleana no pandas é mais simples e mais rápida que ir ao DuckDB a cada requisição."
+      },
+      {
+        "t": "Honestidade com os dados",
+        "d": "A DRE é uma visão simplificada (o dataset não separa custos), e as metas são parâmetro de simulação; os dois pontos estão documentados."
+      }
+    ],
+    "limitations": [
+      "Os dois datasets não têm chave em comum, então vendas e churn são visões independentes.",
+      "DuckDB no papel de um BigQuery; o SQL do warehouse rodaria igual na nuvem."
+    ],
+    "captions": [
+      "DRE: KPIs, gráfico cascata e tendência mensal",
+      "Produtos: top 10, treemap e curva de Pareto",
+      "Churn por tipo de contrato e por tempo de casa"
+    ]
+  },
+  "literacy-pipeline": {
+    "title": "Pipeline de Dados da Alfabetização",
+    "kind": "Pós-graduação FIAP · Fase 2",
+    "tagline": "Pipeline em arquitetura medalhão (Bronze, Silver, Gold) no BigQuery integrando metas e microdados do INEP sobre alfabetização infantil, com ingestão batch e streaming.",
+    "role": "Tech Challenge em grupo da pós em IA Science (FIAP).",
+    "highlights": [
+      {
+        "v": "3,9M",
+        "l": "linhas de dados de alunos processadas"
+      },
+      {
+        "v": "35+",
+        "l": "checagens de qualidade que barram o pipeline"
+      },
+      {
+        "v": "US$ 0",
+        "l": "por mês, rodando no free tier do GCP"
+      }
+    ],
+    "problem": [
+      "O Compromisso Nacional Criança Alfabetizada tem como meta alfabetizar todas as crianças até o fim do 2º ano do Ensino Fundamental até 2030. Acompanhar esse avanço exige cruzar metas nacionais, estaduais e municipais com microdados educacionais e territoriais que estão em fontes diferentes."
+    ],
+    "solution": [
+      "Um pipeline no **BigQuery** em três camadas: **Bronze** com os dados brutos, ingeridos por consultas federadas à Base dos Dados; **Silver** com deduplicação, normalização e integração; **Gold** com tabelas analíticas prontas (ranking de estados, evolução temporal, painel de municípios).",
+      "Além do batch, há ingestão em **streaming** via Pub/Sub. A orquestração é feita por GitHub Actions, e uma etapa de validação reprova o workflow se a qualidade falhar. O projeto documenta também uma arquitetura-alvo corporativa (Airflow, Dataflow, Iceberg), com os trade-offs de cada escolha."
+    ],
+    "flow": [
+      "Base dos Dados (INEP) + eventos Pub/Sub",
+      "Bronze: ingestão idempotente",
+      "Silver: dedup, normalização, integração",
+      "Gold: tabelas analíticas",
+      "Validação: 35+ checks bloqueantes"
+    ],
+    "results": [
+      "**~3,9 milhões de linhas** de alunos processadas de ponta a ponta.",
+      "**35+ checagens de qualidade** (duplicidade, nulos em colunas críticas, consistência entre camadas) que reprovam o workflow automaticamente.",
+      "**Custo zero:** load jobs gratuitos, SELECT explícito, particionamento e clustering para escanear menos dados.",
+      "**Streaming sem custo:** micro-lotes via load job em vez de insertAll pago.",
+      "Arquitetura AS-IS e TO-BE documentada com diagramas C4 e análise de FinOps."
+    ],
+    "decisions": [
+      {
+        "t": "Free tier primeiro",
+        "d": "Para o volume atual, BigQuery como plataforma única entrega performance suficiente com custo zero. A evolução corporativa ficou desenhada, não superdimensionada."
+      },
+      {
+        "t": "Idempotência",
+        "d": "WRITE_TRUNCATE em todas as cargas: rodar o pipeline duas vezes dá o mesmo resultado."
+      },
+      {
+        "t": "Política de nulos por camada",
+        "d": "Nulos estruturais (sigilo do INEP) são preservados e reportados, não zerados; só as chaves são obrigatórias."
+      }
+    ],
+    "limitations": [
+      "Orquestração com GitHub Actions, adequada ao volume; o desenho-alvo usa Airflow (Cloud Composer).",
+      "Dashboards e API ficaram como evolução futura, descrita na arquitetura TO-BE."
+    ],
+    "captions": [
+      "Diagrama de contexto (C4 nível 1) da arquitetura implementada",
+      "Diagrama de containers (C4 nível 2): camadas Bronze, Silver e Gold"
+    ]
+  },
+  "literacy-model": {
+    "title": "Predição de Alfabetização Infantil",
+    "kind": "Pós-graduação FIAP · Fase 3",
+    "tagline": "Modelo que prevê o risco de uma criança não ser alfabetizada a partir de 3,35 milhões de registros do INEP, com controle rigoroso de vazamento e ajuste de limiar para políticas de Busca Ativa.",
+    "role": "Tech Challenge em grupo. Sobre a base de uma colega, adicionei otimização com Optuna, correção de vazamentos, metas oficiais e o limiar de decisão.",
+    "highlights": [
+      {
+        "v": "3,35M",
+        "l": "registros de alunos (SAEB 2023 e 2024)"
+      },
+      {
+        "v": "76,6%",
+        "l": "dos alunos em risco identificados com o limiar de negócio"
+      },
+      {
+        "v": "+9,8 pp",
+        "l": "de cobertura de risco com ajuste de limiar"
+      }
+    ],
+    "problem": [
+      "Gestores públicos precisam **antecipar** quais crianças e regiões estão em risco de não atingir a alfabetização (743 pontos no SAEB) para direcionar Busca Ativa e reforço escolar. Nesse caso, deixar de identificar uma criança que precisa de apoio custa mais do que incluir alguém que não precisava."
+    ],
+    "solution": [
+      "Modelos supervisionados (Regressão Logística, Random Forest e XGBoost) sobre a camada Gold da Fase 2, enriquecida com o Censo Escolar, otimizados com **Optuna** e validação cruzada **agrupada por aluno**.",
+      "A maior parte do esforço foi **caçar vazamento de dados**: cinco fontes foram identificadas e tratadas. O limiar de decisão foi ajustado para a regra de negócio, priorizando recall na classe de risco."
+    ],
+    "flow": [
+      "Camada Gold (Fase 2) + Censo Escolar",
+      "Auditoria de vazamento",
+      "Optuna com StratifiedGroupKFold",
+      "Random Forest campeão + SHAP",
+      "Ajuste de limiar para Busca Ativa"
+    ],
+    "results": [
+      "**Random Forest:** ROC-AUC 0,6882 no teste (670 mil registros), praticamente igual à validação cruzada (0,6887), sinal de que não há vazamento.",
+      "**Limiar 0,55:** cobertura dos alunos em risco sobe de 66,8% para **76,6%** (+9,8 pp), ao custo de 2,3 pp de acurácia.",
+      "**Vazamento pego:** um TargetEncoder subia o AUC do teste **acima** da validação cruzada, sinal clássico de vazamento. A mudança foi revertida.",
+      "**Resultado negativo documentado:** 13 variáveis do Censo Escolar não trouxeram ganho preditivo (+0,00006 de AUC), e isso foi reportado em vez de escondido.",
+      "**494 municípios** precisariam evoluir mais de 7 pp por ano até 2030 para cumprir a meta."
+    ],
+    "decisions": [
+      {
+        "t": "Teste acima da validação = suspeita",
+        "d": "Todo ganho em que o teste supera a validação cruzada foi tratado como possível vazamento e verificado com A/B antes de ser aceito."
+      },
+      {
+        "t": "Insumo vs desfecho",
+        "d": "Variáveis do mesmo ano só entram se forem insumo (infraestrutura, docentes); desfechos como reprovação entram defasados, para não vazar o resultado da própria turma."
+      },
+      {
+        "t": "Importância não é contribuição",
+        "d": "Variáveis redundantes dividem a importância no Random Forest sem aumentar o poder preditivo; a leitura do SHAP leva isso em conta."
+      }
+    ],
+    "limitations": [
+      "AUC moderado (~0,69): o desempenho individual depende de fatores que não estão nos dados públicos.",
+      "Os hiperparâmetros não foram reotimizados no A/B do enriquecimento, uma escolha conservadora e documentada."
+    ],
+    "captions": [
+      "SHAP do Random Forest: o que empurra a previsão para alfabetizado ou não",
+      "Taxa de alfabetização por UF",
+      "Projeção do ritmo necessário para cumprir as metas de 2030"
+    ]
+  },
+  "nps-predictive": {
+    "title": "NPS Preditivo para E-commerce",
+    "kind": "Pós-graduação FIAP · Fase 1",
+    "tagline": "Análise dos fatores operacionais que derrubam a satisfação do cliente e modelo que antecipa se ele será satisfeito ou insatisfeito antes da pesquisa de NPS.",
+    "role": "Tech Challenge em grupo da pós em IA Science (FIAP).",
+    "highlights": [
+      {
+        "v": "0,864",
+        "l": "de AUC-ROC com o modelo interpretável escolhido"
+      },
+      {
+        "v": "−0,60",
+        "l": "de correlação entre atraso na entrega e NPS"
+      },
+      {
+        "v": "6,9 → 4,6",
+        "l": "de NPS médio com apenas 1 dia de atraso"
+      }
+    ],
+    "problem": [
+      "O NPS só chega depois que a experiência já aconteceu. A empresa queria saber **o que** derruba a satisfação e conseguir agir **antes** da pesquisa, sobre clientes com alta chance de virar detratores."
+    ],
+    "solution": [
+      "EDA orientada a negócio sobre 2.500 pedidos e classificação binária (satisfeito: NPS ≥ 7). Variáveis que vazariam o resultado (CSAT interno e recompra em 30 dias) foram excluídas de propósito.",
+      "Entre Random Forest, Gradient Boosting e Regressão Logística, a escolha foi a **Regressão Logística**: AUC quase igual, classes muito mais equilibradas e interpretação direta dos fatores de insatisfação."
+    ],
+    "flow": [
+      "2.500 pedidos com dados operacionais",
+      "EDA orientada a negócio",
+      "Remoção de variáveis com vazamento",
+      "Comparação de 3 classificadores",
+      "Simulação de ações sobre a base"
+    ],
+    "results": [
+      "**80% dos clientes são detratores**, com NPS calculado da empresa de aproximadamente −66.",
+      "**Atraso na entrega é o principal fator** (correlação de −0,60): com 1 dia de atraso, o NPS médio cai de 6,9 para 4,6.",
+      "Clientes sem reclamação têm NPS médio de 8,5. Região e idade **não** diferenciam o NPS: o problema é operacional.",
+      "**Regressão Logística:** AUC 0,864 com recall de 0,74 para satisfeitos, contra 0,26 do Random Forest (AUC 0,877)."
+    ],
+    "decisions": [
+      {
+        "t": "AUC não é tudo",
+        "d": "O Random Forest tinha AUC um pouco maior, mas quase não reconhecia clientes satisfeitos. O modelo escolhido equilibra as classes e explica a decisão."
+      },
+      {
+        "t": "Prevenir vazamento",
+        "d": "CSAT interno e recompra em 30 dias só existem depois da experiência, então ficaram fora das features."
+      }
+    ],
+    "limitations": [
+      "Base de 2.500 registros fornecida pelo desafio, com escopo de exercício acadêmico.",
+      "Projeto em notebook, sem API ou deploy."
+    ],
+    "captions": [
+      "Impacto do atraso na entrega sobre o NPS",
+      "Correlação das variáveis operacionais com o NPS",
+      "Comparação dos modelos de classificação"
+    ]
+  }
+}

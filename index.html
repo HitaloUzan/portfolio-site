@@ -4,7 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="meta.title">Hitalo Uzan — Data Scientist &amp; Applied AI Engineer</title>
-<meta name="description" content="Portfólio de Hitalo Uzan — Data Scientist &amp; Applied AI Engineer.">
+<meta name="description" content="Hitalo Uzan, Data Scientist & Applied AI Engineer. Estudos de caso de produtos em produção, IA aplicada, machine learning e engenharia de dados.">
+<meta name="theme-color" content="#0A0A0F">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hitalouzan.github.io/portfolio-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hitalo Uzan, Data Scientist & Applied AI Engineer">
+<meta property="og:description" content="Estudos de caso de produtos em produção, IA aplicada, machine learning e engenharia de dados.">
+<meta property="og:url" content="https://hitalouzan.github.io/portfolio-site/">
+<meta property="og:image" content="https://hitalouzan.github.io/portfolio-site/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,16 +47,16 @@
 
   <section class="hero" id="top">
     <div class="hero-inner">
-      <p class="hero-eyebrow mono">Data Scientist / Applied AI Engineer</p>
+      <p class="hero-eyebrow mono" data-i18n="hero.role">Data Scientist &amp; Applied AI Engineer</p>
       <h1 class="hero-name" data-i18n="hero.name">Hitalo Uzan</h1>
-      <p class="hero-role" data-i18n="hero.role">Data Scientist &amp; Applied AI Engineer</p>
       <p class="hero-tagline" data-i18n="hero.tagline">
-        Construo pipelines de dados e produtos de IA que resolvem problemas de negócio reais — da ingestão ao deploy.
+        Construo pipelines de dados e produtos de IA que resolvem problemas de negócio reais, da ingestão ao deploy.
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#projetos" data-i18n="hero.cta_projects">Ver projetos</a>
         <a class="btn btn-ghost" href="#contato" data-i18n="hero.cta_contact">Contato</a>
       </div>
+      <ul class="hero-stats" id="heroStats" aria-label="Resumo"></ul>
     </div>
     <div class="hero-grid-lines" aria-hidden="true"></div>
   </section>
@@ -90,7 +99,9 @@
       <div class="section-heading reveal-section">
         <span class="section-label mono" data-i18n="projects.label">02 — Projetos</span>
         <h2 data-i18n="projects.title">Projetos</h2>
+        <p class="section-sub" data-i18n="projects.subtitle"></p>
       </div>
+      <div class="project-filters" id="projectFilters" role="group" aria-label="Filtrar projetos"></div>
       <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
     </div>
   </section>
@@ -173,20 +184,9 @@
 
 </main>
 
-<div class="lightbox" id="lightbox" hidden>
-  <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-  <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">&#8249;</button>
-    <img class="lightbox-image" id="lightboxImage" src="" alt="">
-    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next image">&#8250;</button>
-    <p class="lightbox-caption" id="lightboxCaption"></p>
-  </div>
-</div>
-
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="mono" data-i18n="footer.copyright">© 2026 Hitalo Uzan. Todos os direitos reservados.</p>
+    <p class="mono">© <span id="footerYear">2026</span> Hitalo Uzan</p>
     <p class="mono footer-built" data-i18n="footer.built_with">Construído com HTML, CSS, JS e GSAP.</p>
   </div>
 </footer>

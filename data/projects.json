@@ -1,116 +1,357 @@
 {
   "projects": [
     {
+      "id": "master-click-condo",
+      "category": "product",
+      "status": "live",
+      "links": {
+        "github": null,
+        "live": null,
+        "private": true
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL + RLS",
+        "PaddleOCR",
+        "Claude Vision",
+        "WhatsApp Cloud API",
+        "n8n",
+        "Cloudflare R2",
+        "Docker"
+      ],
+      "images": []
+    },
+    {
+      "id": "prumo",
+      "category": "product",
+      "status": "live",
+      "links": {
+        "github": null,
+        "live": "https://prumofit.com.br",
+        "private": true
+      },
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL + RLS",
+        "pg_cron",
+        "Tailwind",
+        "shadcn/ui",
+        "Serwist",
+        "Vitest",
+        "Vercel"
+      ],
+      "images": []
+    },
+    {
+      "id": "my-commander-mtg",
+      "category": "product",
+      "status": "live",
+      "links": {
+        "github": null,
+        "live": "https://mtg.hitalouzan.tech",
+        "private": true
+      },
+      "stack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Supabase",
+        "pgvector",
+        "Edge Functions",
+        "LangChain",
+        "Gemini",
+        "Groq",
+        "Dexie",
+        "Playwright"
+      ],
+      "images": [
+        {
+          "src": "assets/screenshots/mtg/search.png"
+        },
+        {
+          "src": "assets/screenshots/mtg/card.png"
+        },
+        {
+          "src": "assets/screenshots/mtg/game.png"
+        }
+      ]
+    },
+    {
+      "id": "voc-rag-olist",
+      "category": "ai",
+      "status": "live",
+      "links": {
+        "github": "https://github.com/HitaloUzan/1IAST-Tech-Challenge-Fase-4",
+        "live": "https://techchallenge4voc-olist.streamlit.app",
+        "private": false
+      },
+      "stack": [
+        "Python",
+        "LangChain",
+        "ChromaDB",
+        "Sentence-Transformers",
+        "Gemini",
+        "Groq",
+        "Streamlit",
+        "pandas"
+      ],
+      "images": [
+        {
+          "src": "assets/screenshots/voc-rag/resposta.png"
+        },
+        {
+          "src": "assets/screenshots/voc-rag/painel.png"
+        },
+        {
+          "src": "assets/screenshots/voc-rag/rastro.png"
+        }
+      ]
+    },
+    {
+      "id": "ticket-triage",
+      "category": "ai",
+      "status": "done",
+      "links": {
+        "github": "https://github.com/HitaloUzan/ticket-triage",
+        "live": null,
+        "private": false
+      },
+      "stack": [
+        "Python",
+        "Claude API",
+        "Conformal prediction",
+        "scikit-learn",
+        "FastAPI",
+        "Pydantic",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "images": [
+        {
+          "src": "assets/screenshots/llm-tickets/ticket_conformal.png"
+        },
+        {
+          "src": "assets/screenshots/llm-tickets/ticket_threshold.png"
+        },
+        {
+          "src": "assets/screenshots/llm-tickets/ticket_queues.png"
+        },
+        {
+          "src": "assets/screenshots/llm-tickets/swagger.png"
+        }
+      ]
+    },
+    {
       "id": "churn-pipeline",
-      "title": { "pt": "Pipeline de Previsão de Churn", "en": "Churn Prediction Pipeline" },
-      "description": {
-        "pt": "Pipeline completo de ingestão, modelagem e deploy — EDA, XGBoost com ROC-AUC 0.842, API e CI/CD.",
-        "en": "End-to-end ingestion, modeling, and deployment pipeline — EDA, XGBoost with 0.842 ROC-AUC, API and CI/CD."
+      "category": "ml",
+      "status": "done",
+      "links": {
+        "github": "https://github.com/HitaloUzan/churn-pipeline",
+        "live": null,
+        "private": false
       },
-      "stack": ["Python", "XGBoost", "FastAPI", "Docker", "GitHub Actions"],
-      "status": "concluido",
-      "link": "https://github.com/HitaloUzan/churn-pipeline",
-      "demo": null,
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "XGBoost",
+        "Optuna",
+        "SHAP",
+        "FastAPI",
+        "Docker",
+        "GitHub Actions"
+      ],
       "images": [
         {
-          "src": "assets/screenshots/churn-pipeline/shap_summary.png",
-          "caption": { "pt": "SHAP summary — impacto das features na previsão de churn", "en": "SHAP summary — feature impact on churn predictions" }
+          "src": "assets/screenshots/churn-pipeline/churn_retention.png"
         },
         {
-          "src": "assets/screenshots/churn-pipeline/shap_feature_importance.png",
-          "caption": { "pt": "Importância das features (SHAP)", "en": "Feature importance ranking (SHAP)" }
+          "src": "assets/screenshots/churn-pipeline/churn_gain.png"
         },
         {
-          "src": "assets/screenshots/churn-pipeline/swagger.png",
-          "caption": { "pt": "Documentação interativa da API (Swagger UI)", "en": "Interactive API docs (Swagger UI)" }
+          "src": "assets/screenshots/churn-pipeline/churn_threshold.png"
+        },
+        {
+          "src": "assets/screenshots/churn-pipeline/shap_summary.png"
+        },
+        {
+          "src": "assets/screenshots/churn-pipeline/shap_feature_importance.png"
+        },
+        {
+          "src": "assets/screenshots/churn-pipeline/swagger.png"
         }
       ]
     },
     {
-      "id": "llm-tickets",
-      "title": { "pt": "Triagem de Tickets com Claude API", "en": "Ticket Triage with Claude API" },
-      "description": {
-        "pt": "Classificador híbrido (modelo clássico + Claude API) com fila de revisão humana para casos de baixa confiança.",
-        "en": "Hybrid classifier (classic model + Claude API) with a human review queue for low-confidence cases."
+      "id": "churn-mlops",
+      "category": "ml",
+      "status": "done",
+      "links": {
+        "github": "https://github.com/HitaloUzan/churn-mlops",
+        "live": null,
+        "private": false
       },
-      "stack": ["Python", "Claude API", "FastAPI", "scikit-learn", "Docker"],
-      "status": "concluido",
-      "link": "https://github.com/HitaloUzan/ticket-triage",
-      "demo": null,
+      "stack": [
+        "MLflow",
+        "Evidently AI",
+        "XGBoost",
+        "FastAPI",
+        "Docker",
+        "GitHub Actions"
+      ],
       "images": [
         {
-          "src": "assets/screenshots/llm-tickets/swagger.png",
-          "caption": { "pt": "Documentação interativa da API — classificação, sugestão de resposta e fila de revisão", "en": "Interactive API docs — classification, response suggestion, and review queue" }
+          "src": "assets/screenshots/mlops/mlops_drift.png"
+        },
+        {
+          "src": "assets/screenshots/mlops/drift_report.png"
+        },
+        {
+          "src": "assets/screenshots/mlops/swagger.png"
         }
       ]
     },
     {
-      "id": "forecasting",
-      "title": { "pt": "Forecasting de Vendas e Estoque", "en": "Sales & Inventory Forecasting" },
-      "description": {
-        "pt": "Previsão de demanda por loja e categoria comparando SARIMAX e LightGBM — 19,7% de melhoria em RMSE.",
-        "en": "Store/category demand forecasting comparing SARIMAX and LightGBM — 19.7% RMSE improvement."
+      "id": "retail-forecast",
+      "category": "ml",
+      "status": "done",
+      "links": {
+        "github": "https://github.com/HitaloUzan/retail-forecast",
+        "live": null,
+        "private": false
       },
-      "stack": ["Python", "DuckDB", "SARIMAX", "LightGBM", "FastAPI"],
-      "status": "concluido",
-      "link": "https://github.com/HitaloUzan/retail-forecast",
-      "demo": null,
+      "stack": [
+        "Python",
+        "DuckDB",
+        "Chronos-2",
+        "statsmodels",
+        "LightGBM",
+        "FastAPI",
+        "Docker",
+        "GitHub Actions"
+      ],
       "images": [
         {
-          "src": "assets/screenshots/forecasting/forecast_comparison.png",
-          "caption": { "pt": "SARIMAX vs LightGBM — real vs previsto no holdout de 28 dias", "en": "SARIMAX vs LightGBM — actual vs predicted on the 28-day holdout" }
+          "src": "assets/screenshots/forecasting/retail_benchmark.png"
         },
         {
-          "src": "assets/screenshots/forecasting/swagger.png",
-          "caption": { "pt": "Documentação interativa da API (Swagger UI)", "en": "Interactive API docs (Swagger UI)" }
+          "src": "assets/screenshots/forecasting/swagger.png"
         }
       ]
     },
     {
-      "id": "mlops",
-      "title": { "pt": "MLOps — Monitoramento e Retraining", "en": "MLOps — Monitoring & Retraining" },
-      "description": {
-        "pt": "Registro de modelos com MLflow, detecção de drift com Evidently AI e retraining automatizado via CI.",
-        "en": "Model registry with MLflow, drift detection with Evidently AI, and automated retraining via CI."
+      "id": "finance-dashboard",
+      "category": "data",
+      "status": "done",
+      "links": {
+        "github": "https://github.com/HitaloUzan/finance-dashboard",
+        "live": null,
+        "private": false
       },
-      "stack": ["MLflow", "Evidently AI", "XGBoost", "Optuna", "SHAP"],
-      "status": "concluido",
-      "link": "https://github.com/HitaloUzan/churn-mlops",
-      "demo": null,
+      "stack": [
+        "Python",
+        "FastAPI",
+        "DuckDB",
+        "pandas",
+        "ECharts",
+        "Docker",
+        "GitHub Actions"
+      ],
       "images": [
         {
-          "src": "assets/screenshots/mlops/drift_report.png",
-          "caption": { "pt": "Relatório de drift real (Evidently AI)", "en": "Real drift report (Evidently AI)" }
+          "src": "assets/screenshots/financial-dashboard/dre.png"
         },
         {
-          "src": "assets/screenshots/mlops/swagger.png",
-          "caption": { "pt": "Documentação interativa da API (Swagger UI)", "en": "Interactive API docs (Swagger UI)" }
+          "src": "assets/screenshots/financial-dashboard/produtos.png"
+        },
+        {
+          "src": "assets/screenshots/financial-dashboard/churn.png"
         }
       ]
     },
     {
-      "id": "financial-dashboard",
-      "title": { "pt": "Dashboard Financeiro Interativo", "en": "Interactive Financial Dashboard" },
-      "description": {
-        "pt": "DRE, metas, bestsellers e churn por classe em um painel único, com ETL automático e frontend em ECharts.",
-        "en": "P&L, goals, bestsellers, and churn by class in a single dashboard, with automatic ETL and an ECharts frontend."
+      "id": "literacy-pipeline",
+      "category": "data",
+      "status": "done",
+      "links": {
+        "github": "https://github.com/HitaloUzan/1IAST-Fase-2-Tech-Challenge",
+        "live": null,
+        "private": false
       },
-      "stack": ["Python", "FastAPI", "DuckDB", "ECharts", "Docker"],
-      "status": "concluido",
-      "link": "https://github.com/HitaloUzan/finance-dashboard",
-      "demo": null,
+      "stack": [
+        "Python",
+        "BigQuery",
+        "Pub/Sub",
+        "GitHub Actions",
+        "GCP",
+        "SQL"
+      ],
       "images": [
         {
-          "src": "assets/screenshots/financial-dashboard/dre.png",
-          "caption": { "pt": "Página DRE — KPIs, gráfico cascata e tendência mensal", "en": "DRE page — KPIs, waterfall chart, and monthly trend" }
+          "src": "assets/screenshots/literacy-pipeline/contexto.png"
         },
         {
-          "src": "assets/screenshots/financial-dashboard/produtos.png",
-          "caption": { "pt": "Página Produtos — top 10, treemap e curva de Pareto", "en": "Produtos page — top 10, treemap, and Pareto curve" }
+          "src": "assets/screenshots/literacy-pipeline/container.png"
+        }
+      ]
+    },
+    {
+      "id": "literacy-model",
+      "category": "ml",
+      "status": "done",
+      "links": {
+        "github": "https://github.com/HitaloUzan/1IAST-Tech-Challenge-Fase-3",
+        "live": null,
+        "private": false
+      },
+      "stack": [
+        "Python",
+        "scikit-learn",
+        "XGBoost",
+        "Optuna",
+        "SHAP",
+        "BigQuery"
+      ],
+      "images": [
+        {
+          "src": "assets/screenshots/literacy-model/shap.png"
         },
         {
-          "src": "assets/screenshots/financial-dashboard/churn.png",
-          "caption": { "pt": "Página Churn — taxa por classe de contrato e por tenure", "en": "Churn page — rate by contract class and by tenure" }
+          "src": "assets/screenshots/literacy-model/mapa.png"
+        },
+        {
+          "src": "assets/screenshots/literacy-model/metas.png"
+        }
+      ]
+    },
+    {
+      "id": "nps-predictive",
+      "category": "ml",
+      "status": "done",
+      "links": {
+        "github": "https://github.com/HitaloUzan/1IAST-Fase-1-Tech-Challenge",
+        "live": null,
+        "private": false
+      },
+      "stack": [
+        "Python",
+        "pandas",
+        "scikit-learn",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "images": [
+        {
+          "src": "assets/screenshots/nps/atraso.png"
+        },
+        {
+          "src": "assets/screenshots/nps/correlacoes.png"
+        },
+        {
+          "src": "assets/screenshots/nps/modelos.png"
         }
       ]
     }
